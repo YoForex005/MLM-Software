@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_ENV: test
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  quality-and-build:
+    name: Typecheck, Lint, Shared Tests & Production Builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @vantora/shared
+        run: pnpm --filter @vantora/shared build
+
+      - name: Build @vantora/db (if present)
+        run: pnpm --filter @vantora/db --if-present build
+
+      - name: Build @vantora/api
+        run: pnpm --filter @vantora/api build
+
+      - name: Typecheck workspace
+        run: pnpm typecheck
+
+      - name: Lint workspace
+        run: pnpm lint
+
+      - name: Run @vantora/shared tests
+        run: pnpm --filter @vantora/shared test
+
+      - name: Build @vantora/web
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_API_URL: http://localhost:4000
+          API_INTERNAL_URL: http://127.0.0.1:4000
+        run: pnpm --filter @vantora/web build
+
+  db-and-api-tests:
+    name: Native PostgreSQL 16 Migrate, Seed, Ledger & API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      DATABASE_MIGRATOR_URL: postgres://vantora_migrator:ci_migrator_pass@127.0.0.1:5432/vantora
+      DATABASE_APP_URL: postgres://vantora_app:ci_app_pass@127.0.0.1:5432/vantora
+      DATABASE_URL: postgres://vantora_app:ci_app_pass@127.0.0.1:5432/vantora
+      TEST_DATABASE_MIGRATOR_URL: postgres://vantora_migrator:ci_migrator_pass@127.0.0.1:5432/vantora
+      TEST_DATABASE_APP_URL: postgres://vantora_app:ci_app_pass@127.0.0.1:5432/vantora
+      REDIS_MODE: memory
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install and start native PostgreSQL 16
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            postgresql-16 \
+            postgresql-client-16 \
+            postgresql-contrib-16
+          sudo systemctl start postgresql
+          sudo -u postgres psql -v ON_ERROR_STOP=1 <<'SQL'
+            ALTER USER postgres WITH PASSWORD 'ci_superuser_pass';
+            SELECT 'CREATE DATABASE vantora'
+            WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'vantora')\gexec
+          SQL
+          pg_isready -h 127.0.0.1 -p 5432 -U postgres -d vantora
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @vantora/shared
+        run: pnpm --filter @vantora/shared build
+
+      - name: Bootstrap least-privilege PostgreSQL roles & extensions
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGPASSWORD: ci_superuser_pass
+          POSTGRES_USER: postgres
+          POSTGRES_DB: vantora
+          MIGRATOR_PASS: ci_migrator_pass
+          APP_PASS: ci_app_pass
+          RECON_PASS: ci_recon_pass
+        run: bash packages/db/init/00-roles.sh
+
+      - name: Apply database migrations
+        run: pnpm db:migrate
+
+      - name: Seed database defaults & fixtures
+        run: pnpm db:seed
+
+      - name: Run @vantora/db ledger invariant tests (as vantora_app)
+        run: pnpm --filter @vantora/db test
+
+      - name: Run @vantora/api security & route tests
+        run: pnpm --filter @vantora/api test
+
+  caddy-validate:
+    name: Native Caddy 2 Config Validate & Adapt
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install native Caddy 2 binary
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends debian-keyring debian-archive-keyring apt-transport-https curl gnupg
+          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' \
+            | sudo gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' \
+            | sudo tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends caddy
+          caddy version
+
+      - name: Validate and adapt infra/caddy/Caddyfile
+        env:
+          TLS_CONTACT_EMAIL: ops@example.com
+          APP_DOMAIN: portal.example.com
+          ADMIN_DOMAIN: ops.example.com
+          ADMIN_ALLOWED_CIDRS: 192.0.2.0/24 2001:db8::/32
+        run: |
+          sudo mkdir -p /var/log/caddy
+          sudo chown "$(id -u):$(id -g)" /var/log/caddy
+          caddy validate --config infra/caddy/Caddyfile --adapter caddyfile
+          caddy adapt --pretty --config infra/caddy/Caddyfile --adapter caddyfile

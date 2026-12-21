@@ -1,0 +1,33 @@
+{
+  "name": "vantora-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @vantora/web dev",
+    "dev:api": "pnpm --filter @vantora/api dev",
+    "build": "pnpm --filter @vantora/shared build && pnpm --filter @vantora/db --if-present build && pnpm --filter @vantora/api build && pnpm --filter @vantora/web build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "db:migrate": "pnpm --filter @vantora/db migrate",
+    "db:seed": "pnpm --filter @vantora/db seed",
+    "db:migrate-legacy": "pnpm --filter @vantora/db migrate-legacy",
+    "pg:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-postgres.ps1 -Action start",
+    "pg:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-postgres.ps1 -Action stop",
+    "pg:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-postgres.ps1 -Action status"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@node-rs/argon2",
+      "esbuild",
+      "msgpackr-extract",
+      "sharp"
+    ]
+  }
+}

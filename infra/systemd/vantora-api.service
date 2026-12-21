@@ -1,0 +1,38 @@
+[Unit]
+Description=Vantora Asset Management HTTP API (Fastify 5)
+Documentation=https://github.com/vantora/platform
+After=network-online.target postgresql.service redis-vantora-queue.service redis-vantora-cache.service
+Wants=network-online.target postgresql.service redis-vantora-queue.service redis-vantora-cache.service
+
+[Service]
+Type=simple
+User=vantora
+Group=vantora
+WorkingDirectory=/opt/vantora/apps/api
+EnvironmentFile=/etc/vantora/api.env
+ExecStart=/usr/bin/node /opt/vantora/apps/api/dist/server.js
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vantora-api
+
+# Hardening & resource limits
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/vantora/uploads /tmp
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

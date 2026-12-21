@@ -1,0 +1,44 @@
+# ==============================================================================
+# Vantora redis-queue.conf.example (Native Bare-Metal Redis >= 8.2.2)
+# Role: Durable BullMQ queues & distributed run locks (loopback only, port 6379)
+#
+# Host prerequisites:
+#   sudo install -o redis -g redis -m 0400 redis-queue.conf /etc/redis/vantora-queue.conf
+#   sudo install -d -o redis -g redis -m 0750 /var/lib/redis-vantora-queue
+#   sysctl: vm.overcommit_memory = 1  (/etc/sysctl.d/99-vantora.conf)
+#
+# Replace REPLACE_HEALTH_PASS and REPLACE_QUEUE_APP_PASS with CSPRNG secrets.
+# If IPv6 loopback is disabled on the host, change `::1` to `-::1`.
+# ==============================================================================
+
+bind 127.0.0.1 ::1
+protected-mode yes
+port 6379
+tcp-backlog 511
+timeout 0
+tcp-keepalive 300
+daemonize no
+supervised systemd
+loglevel notice
+
+# Persistence (durable BullMQ queues & distributed locks)
+dir /var/lib/redis-vantora-queue
+appendonly yes
+appendfilename "appendonly.aof"
+appendfsync everysec
+no-appendfsync-on-rewrite no
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+save 900 1
+save 300 10
+save 60 10000
+
+# Memory (never evict queue jobs or distributed locks!)
+maxmemory 384mb
+maxmemory-policy noeviction
+
+# ACLs — single-command grant MUST be `+ping` (never category prefix!)
+user default off
+user health on >REPLACE_HEALTH_PASS ~* &* -@all +ping
+# BullMQ requires Lua scripting (eval/evalsha) on redis-queue only.
+user app on >REPLACE_QUEUE_APP_PASS ~* &* +@all -@dangerous -@admin +eval +evalsha +info +client|setname +client|id +client|getname +script|load +script|exists

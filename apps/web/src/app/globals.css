@@ -1,0 +1,500 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   Vantora Asset Management — Design Tokens v1.2
+   Dark-First Default (:root & [data-theme="dark"]) + Light Mode Parity
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 1. Brand Gold Spectrum (strictly H: 35°–38° champagne gold) */
+  --gold-50: #fcf6ea;
+  --gold-100: #f7e8ce;
+  --gold-200: #efd3a6; /* V-mark sustained specular highlight; peak patch #fae0b8 */
+  --gold-300: #e2be88; /* Primary dark-mode brand text (9.67:1–11.46:1 AAA) */
+  --gold-400: #cfa86e; /* Refined brushed interactive gold (7.67:1–9.09:1 AAA) */
+  --gold-500: #b89360; /* Dominant sampled brushed gold (5.97:1–7.08:1 AA/AAA) */
+  --gold-600: #9b7642; /* Antique gold; min AA CTA gradient stop (4.83:1 vs #090806) */
+  --gold-700: #795923; /* Deep bronze — decorative/bevel ONLY */
+  --gold-800: #573c0e; /* Dark bevel shadow */
+  --gold-900: #33230a; /* Deep obsidian bronze well */
+
+  /* Semantic Brand Surface Parity (identical variable names in dark & light) */
+  --brand-primary: var(--gold-500);
+  --brand-primary-hover: var(--gold-400);
+  --brand-interactive: var(--gold-400);
+  --brand-highlight: var(--gold-200);
+
+  /* 2. Neutral Graphite Obsidian Surfaces (zero muddy brown cast) */
+  --bg-canvas: #070708;
+  --bg-sidebar: #0a0a0c;
+  --bg-surface-1: #101012;
+  --bg-surface-2: #161619;
+  --bg-surface-elevated: #1c1c20;
+  --bg-input: #0c0c0e;
+  --bg-hover: #1b1b20;
+  --bg-active: #22211e;
+  --bg-card-selected: #181510;
+  --bg-scrim: rgba(0, 0, 0, 0.72);
+
+  /* 3. Hairline Borders (always 1px solid; 2px reserved for focus ring only) */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-accent: rgba(207, 168, 110, 0.30);
+  --border-accent-strong: rgba(207, 168, 110, 0.58);
+
+  /* 4. Text Hierarchy (WCAG verified) */
+  --text-primary: #f3f1ec;
+  --text-secondary: #b6b1a8;
+  --text-tertiary: #8d877d;
+  --text-disabled: #5e5a54;
+  --text-on-brand: #090806;
+  --text-brand: #e2be88;
+
+  /* 5. Financial Status Semantics (restrained institutional tones) */
+  --status-success-text: #52c99c;
+  --status-success-solid: #3fb68b;
+  --status-success-ring: var(--status-success-solid);
+  --status-success-bg: #10231c;
+  --status-success-border: rgba(63, 182, 139, 0.32);
+  --status-success-ink: #071610;
+
+  --status-warning-text: #f0a243;
+  --status-warning-solid: #e09131;
+  --status-warning-ring: var(--status-warning-solid);
+  --status-warning-bg: #281a0b;
+  --status-warning-border: rgba(240, 162, 67, 0.34);
+  --status-warning-ink: #170e04;
+
+  --status-danger-text: #ea847c;
+  --status-danger-solid: #b5443c;
+  --status-danger-ring: var(--status-danger-text);
+  --status-danger-bg: #271413;
+  --status-danger-border: rgba(234, 132, 124, 0.32);
+  --status-danger-ink: #fdf3f2;
+
+  --status-info-text: #8fb7dc;
+  --status-info-solid: #709ec9;
+  --status-info-ring: var(--status-info-solid);
+  --status-info-bg: #121d27;
+  --status-info-border: rgba(143, 183, 220, 0.30);
+  --status-info-ink: #08131d;
+
+  /* 6. Brand Gradients (reserved strictly for CTAs, V-mark & 1px sheen) */
+  --brand-gradient: linear-gradient(135deg, #e2be88 0%, #cfa86e 48%, #b89360 100%);
+  --brand-gradient-rich: linear-gradient(135deg, #efd3a6 0%, #cfa86e 40%, #b89360 72%, #9b7642 100%);
+  --brand-gradient-sheen: linear-gradient(90deg, transparent 0%, rgba(239, 211, 166, 0.55) 50%, transparent 100%);
+
+  /* 7. Controls, Rings & Focus */
+  --toggle-track-off: #26262b;
+  --toggle-track-on: var(--brand-primary);
+  --toggle-thumb: #f3f1ec;
+  --toggle-thumb-on: #090806;
+  --ring-track: rgba(255, 255, 255, 0.08);
+  --ring-brand: var(--gold-400);
+  --ring-warning: var(--status-warning-ring);
+  --ring-danger: var(--status-danger-ring);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-accent-strong);
+
+  /* 8. Elevation (flat cards; shadows strictly for floating layers) */
+  --elevation-none: none;
+  --elevation-popover: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px var(--border-default);
+  --elevation-modal: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--border-default);
+  --elevation-elevated: var(--elevation-popover);
+  --elevation-card-active: inset 0 1px 0 rgba(239, 211, 166, 0.14);
+
+  /* 9. Spacing (strict 4px base grid) */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-20: 80px;
+
+  /* 10. Radii (nested step-down) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* 11. Layout Dimensions */
+  --topbar-height: 40px;
+  --subbar-height: 44px;
+  --sidebar-width: 248px;
+  --settings-nav-width: 224px;
+  --settings-content-max: 624px;
+  --dashboard-content-max: 1440px;
+
+  /* 12. Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+
+  /* 13. Z-Index Stack */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-chrome: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-toast: 70;
+}
+
+/* ==========================================================================
+   Light Theme Parity — Warm Alabaster & Burnished Bronze
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Neutral Warm Alabaster Surfaces */
+  --bg-canvas: #f7f5f0;
+  --bg-sidebar: #f1eee7;
+  --bg-surface-1: #ffffff;
+  --bg-surface-2: #f9f8f5;
+  --bg-surface-elevated: #ffffff;
+  --bg-input: #f4f1ea;
+  --bg-hover: #eae6dd;
+  --bg-active: #ebe5d8;
+  --bg-card-selected: #f6efe2;
+  --bg-scrim: rgba(20, 18, 16, 0.36);
+
+  /* Crisp Warm Hairlines */
+  --border-subtle: rgba(20, 18, 16, 0.07);
+  --border-default: rgba(20, 18, 16, 0.12);
+  --border-strong: rgba(20, 18, 16, 0.22);
+  --border-accent: rgba(137, 100, 38, 0.34);
+  --border-accent-strong: rgba(137, 100, 38, 0.85);
+
+  /* Ink Hierarchy (WCAG verified) */
+  --text-primary: #141210;
+  --text-secondary: #4a453e;
+  --text-tertiary: #6d665c;
+  --text-disabled: #9c9489;
+  --text-on-brand: #fdfaf4;
+  --text-brand: #7c5b22;
+
+  /* Burnished Bronze Primary (WCAG AA on warm alabaster) */
+  --brand-primary: #896426;
+  --brand-primary-hover: #70501b;
+  --brand-interactive: #7c5b22;
+  --brand-highlight: #9b7642;
+  --brand-gradient: linear-gradient(135deg, #896426 0%, #7c5b22 55%, #70501b 100%);
+  --brand-gradient-rich: linear-gradient(135deg, #9b7642 0%, #896426 48%, #70501b 100%);
+  --brand-gradient-sheen: linear-gradient(90deg, transparent 0%, rgba(137, 100, 38, 0.32) 50%, transparent 100%);
+
+  /* Financial Status Semantics (light surface pairs) */
+  --status-success-text: #166547;
+  --status-success-solid: #1f7a57;
+  --status-success-ring: var(--status-success-solid);
+  --status-success-bg: #e8f5ef;
+  --status-success-border: rgba(22, 101, 71, 0.28);
+  --status-success-ink: #fdfaf4;
+
+  --status-warning-text: #8a510c;
+  --status-warning-solid: #b46d16;
+  --status-warning-ring: var(--status-warning-solid);
+  --status-warning-bg: #fcf2e3;
+  --status-warning-border: rgba(138, 81, 12, 0.28);
+  --status-warning-ink: #fdfaf4;
+
+  --status-danger-text: #942c24;
+  --status-danger-solid: #b5443c;
+  --status-danger-ring: var(--status-danger-solid);
+  --status-danger-bg: #fceceb;
+  --status-danger-border: rgba(148, 44, 36, 0.28);
+  --status-danger-ink: #fdfaf4;
+
+  --status-info-text: #1f5580;
+  --status-info-solid: #2f6f9f;
+  --status-info-ring: var(--status-info-solid);
+  --status-info-bg: #e9f2fa;
+  --status-info-border: rgba(31, 85, 128, 0.28);
+  --status-info-ink: #fdfaf4;
+
+  /* Controls, Rings & Focus */
+  --toggle-track-off: #d6d0c4;
+  --toggle-track-on: var(--brand-primary);
+  --toggle-thumb: #ffffff;
+  --toggle-thumb-on: #fdfaf4;
+  --ring-track: rgba(20, 18, 16, 0.10);
+  --ring-brand: var(--brand-primary);
+  --ring-warning: var(--status-warning-ring);
+  --ring-danger: var(--status-danger-ring);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-accent-strong);
+
+  /* Soft Light Elevation */
+  --elevation-none: none;
+  --elevation-popover: 0 12px 28px rgba(20, 18, 16, 0.12), 0 0 0 1px var(--border-default);
+  --elevation-modal: 0 24px 56px rgba(20, 18, 16, 0.18), 0 0 0 1px var(--border-default);
+  --elevation-elevated: var(--elevation-popover);
+  --elevation-card-active: inset 0 1px 0 rgba(137, 100, 38, 0.14);
+}
+
+/* ==========================================================================
+   Tailwind v4 Semantic Token Bridge
+   ========================================================================== */
+@theme inline {
+  /* Surfaces */
+  --color-canvas: var(--bg-canvas);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface-1: var(--bg-surface-1);
+  --color-surface-2: var(--bg-surface-2);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-input: var(--bg-input);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-card-selected: var(--bg-card-selected);
+  --color-scrim: var(--bg-scrim);
+
+  /* Hairline Borders */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
+  --color-border-accent-strong: var(--border-accent-strong);
+
+  /* Text Hierarchy */
+  --color-foreground: var(--text-primary);
+  --color-foreground-secondary: var(--text-secondary);
+  --color-foreground-tertiary: var(--text-tertiary);
+  --color-foreground-disabled: var(--text-disabled);
+
+  /* Brand Semantics */
+  --color-brand: var(--text-brand);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-interactive: var(--brand-interactive);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-on-brand: var(--text-on-brand);
+
+  /* Gold Scale */
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
+
+  /* Financial Status Semantics */
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-success-border: var(--status-success-border);
+  --color-status-success-solid: var(--status-success-solid);
+  --color-status-success-ring: var(--status-success-ring);
+  --color-status-success-ink: var(--status-success-ink);
+
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-warning-solid: var(--status-warning-solid);
+  --color-status-warning-ring: var(--status-warning-ring);
+  --color-status-warning-ink: var(--status-warning-ink);
+
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-text: var(--status-danger-text);
+  --color-status-danger-border: var(--status-danger-border);
+  --color-status-danger-solid: var(--status-danger-solid);
+  --color-status-danger-ring: var(--status-danger-ring);
+  --color-status-danger-ink: var(--status-danger-ink);
+
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-text: var(--status-info-text);
+  --color-status-info-border: var(--status-info-border);
+  --color-status-info-solid: var(--status-info-solid);
+  --color-status-info-ring: var(--status-info-ring);
+  --color-status-info-ink: var(--status-info-ink);
+
+  /* Rings */
+  --color-ring-track: var(--ring-track);
+  --color-ring-brand: var(--ring-brand);
+  --color-ring-warning: var(--ring-warning);
+  --color-ring-danger: var(--ring-danger);
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation (distinct --elevation-* sources eliminate self-referencing --shadow-*) */
+  --shadow-none: none;
+  --shadow-popover: var(--elevation-popover);
+  --shadow-modal: var(--elevation-modal);
+  --shadow-elevated: var(--elevation-elevated);
+  --shadow-card-active: var(--elevation-card-active);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 150ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+
+/* Base layout & overflow safety */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: none;
+}
+
+/* Prevent mid-transition contrast flicker when flipping data-theme */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Ensure native select arrows never double up with custom Lucide chevrons */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+select::-ms-expand {
+  display: none;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* CSS-toggled dual-theme brand lockups (zero SSR flash) */
+.brand-lockup-light {
+  display: none;
+}
+[data-theme="light"] .brand-lockup-dark {
+  display: none;
+}
+[data-theme="light"] .brand-lockup-light {
+  display: block;
+}
+
+/* CSS-toggled dual-theme icon helper */
+.theme-only-dark {
+  display: inline-flex;
+}
+.theme-only-light {
+  display: none;
+}
+[data-theme="light"] .theme-only-dark {
+  display: none;
+}
+[data-theme="light"] .theme-only-light {
+  display: inline-flex;
+}
+
+/* Brand gradient surface helpers */
+.bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+.bg-brand-gradient:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-image: var(--brand-gradient-rich);
+}
+
+.mode-card-sheen {
+  background-image: var(--brand-gradient-sheen);
+}
+
+/* Subtle institutional backdrop glow for auth surface */
+.vantora-auth-backdrop {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    ellipse 60% 40% at 50% 0%,
+    rgba(207, 168, 110, 0.06) 0%,
+    transparent 70%
+  );
+}
+[data-theme="light"] .vantora-auth-backdrop {
+  background-image: radial-gradient(
+    ellipse 60% 40% at 50% 0%,
+    rgba(137, 100, 38, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+/* Global numeric precision */
+.tabular-nums,
+table td[data-numeric="true"],
+table th[data-numeric="true"],
+[data-metric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Loading skeleton shimmer */
+@keyframes vantora-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-2);
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-subtle) 50%,
+    transparent 100%
+  );
+  animation: vantora-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Subtle token-based scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}

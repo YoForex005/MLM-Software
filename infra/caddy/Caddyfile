@@ -1,0 +1,153 @@
+{
+  email {$TLS_CONTACT_EMAIL}
+  admin 127.0.0.1:2019
+  servers {
+    protocols h1 h2 h3
+  }
+}
+
+(vantora_security_headers) {
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    -Server
+  }
+  request_header -X-Middleware-Subrequest
+}
+
+(vantora_filtered_log) {
+  format filter {
+    wrap json
+    fields {
+      request>uri query {
+        replace token REDACTED
+        replace code REDACTED
+        replace otp REDACTED
+        replace ref REDACTED
+      }
+      request>headers>Cookie delete
+      request>headers>Authorization delete
+    }
+  }
+}
+
+# 0. Canonical apex redirect (www -> portal)
+www.{$APP_DOMAIN} {
+  redir https://{$APP_DOMAIN}{uri} permanent
+}
+
+# 1. Member Portal Host (wrapped in route{} to defeat sortRoutes reordering!)
+{$APP_DOMAIN} {
+  import vantora_security_headers
+
+  route {
+    @blocked_admin_ui path_regexp blocked (?i)^/(admin|console)(/|$)
+    respond @blocked_admin_ui 404
+
+    @blocked_internal path /api/v1/admin/* /metrics
+    respond @blocked_internal 404
+
+    # Route-scoped upload limits (5 MB slip + multipart overhead; member KYC upload omitted!)
+    @upload_routes path /api/v1/member/deposits/manual
+    handle @upload_routes {
+      request_body {
+        max_size 8MB
+      }
+      reverse_proxy 127.0.0.1:4000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+
+    handle /api/v1/* {
+      encode zstd gzip
+      request_body {
+        max_size 1MB
+      }
+      reverse_proxy 127.0.0.1:4000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+
+    handle {
+      encode zstd gzip
+      request_body {
+        max_size 1MB
+      }
+      reverse_proxy 127.0.0.1:3000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+  }
+
+  log {
+    output file /var/log/caddy/portal-access.log {
+      roll_size 50mb
+      roll_keep 10
+    }
+    import vantora_filtered_log
+  }
+}
+
+# 2. Locked Isolated Admin Console Host (ops.<domain>, wrapped in route{})
+{$ADMIN_DOMAIN} {
+  import vantora_security_headers
+
+  route {
+    # Space-separated non-empty CIDR allowlist covering BOTH UI and /api/v1/admin/*
+    @not_allowed not remote_ip {$ADMIN_ALLOWED_CIDRS}
+    respond @not_allowed 404
+
+    # 2 MB popup image + multipart overhead
+    handle /api/v1/admin/popups {
+      request_body {
+        max_size 4MB
+      }
+      reverse_proxy 127.0.0.1:4000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+
+    handle /api/v1/admin/* {
+      encode zstd gzip
+      request_body {
+        max_size 1MB
+      }
+      reverse_proxy 127.0.0.1:4000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+
+    handle {
+      encode zstd gzip
+      request_body {
+        max_size 1MB
+      }
+      reverse_proxy 127.0.0.1:3000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Host {host}
+        header_up -X-Middleware-Subrequest
+      }
+    }
+  }
+
+  log {
+    output file /var/log/caddy/ops-access.log {
+      roll_size 50mb
+      roll_keep 10
+    }
+    import vantora_filtered_log
+  }
+}

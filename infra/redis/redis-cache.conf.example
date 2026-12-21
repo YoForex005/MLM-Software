@@ -1,0 +1,39 @@
+# ==============================================================================
+# Vantora redis-cache.conf.example (Native Bare-Metal Redis >= 8.2.2)
+# Role: Ephemeral rate-limit cache ONLY (loopback only, port 6380)
+#
+# Host prerequisites:
+#   sudo install -o redis -g redis -m 0400 redis-cache.conf /etc/redis/vantora-cache.conf
+#   sudo install -d -o redis -g redis -m 0750 /var/lib/redis-vantora-cache
+#   sysctl: vm.overcommit_memory = 1  (/etc/sysctl.d/99-vantora.conf)
+#
+# Replace REPLACE_HEALTH_PASS and REPLACE_CACHE_PASS with CSPRNG secrets.
+# If IPv6 loopback is disabled on the host, change `::1` to `-::1`.
+#
+# CRITICAL INVARIANT:
+#   NEVER store admin revocation state, sessions, or distributed locks in this
+#   allkeys-lru instance! Admin revocation queries PostgreSQL directly.
+# ==============================================================================
+
+bind 127.0.0.1 ::1
+protected-mode yes
+port 6380
+tcp-backlog 511
+timeout 0
+tcp-keepalive 300
+daemonize no
+supervised systemd
+loglevel notice
+
+# Ephemeral cache (no persistence)
+dir /var/lib/redis-vantora-cache
+save ""
+appendonly no
+
+# Memory
+maxmemory 192mb
+maxmemory-policy allkeys-lru
+
+# ACLs — `+ping` single-command grant; Lua scripting disabled on cache tier!
+user health on >REPLACE_HEALTH_PASS ~* &* -@all +ping
+user default on >REPLACE_CACHE_PASS ~* &* +@read +@write +@keyspace +@connection +@fast -@scripting -eval -evalsha -@dangerous -@admin +ping

@@ -1,0 +1,38 @@
+[Unit]
+Description=Vantora Asset Management Background Worker (BullMQ + Outbox Relay)
+Documentation=https://github.com/vantora/platform
+After=network-online.target postgresql.service redis-vantora-queue.service redis-vantora-cache.service
+Wants=network-online.target postgresql.service redis-vantora-queue.service redis-vantora-cache.service
+
+[Service]
+Type=simple
+User=vantora
+Group=vantora
+WorkingDirectory=/opt/vantora/apps/api
+EnvironmentFile=/etc/vantora/worker.env
+ExecStart=/usr/bin/node /opt/vantora/apps/api/dist/worker.js
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=50s
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vantora-worker
+
+# Hardening & resource limits
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/vantora/uploads /tmp
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

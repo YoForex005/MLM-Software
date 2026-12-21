@@ -1,0 +1,45 @@
+# Local database, uploads & legacy migration data (NEVER commit!)
+.local-pgdata/
+.local-migration/
+.local-uploads/
+
+# Environment files, certificates & secrets
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database backups & spreadsheet exports (may contain PII)
+*.dump
+*.age
+*.csv
+*.xlsx
+*.xls
+
+# Dependencies & build outputs
+node_modules/
+.next/
+dist/
+coverage/
+.turbo/
+.pnpm-store/
+*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+tmp/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*.log
+
+# Auto-generated Next.js 16 local agent guide (canonical rules live in /AGENTS.md)
+apps/web/AGENTS.md
