@@ -10,6 +10,7 @@ import { buildSafeCsv, sanitizeSpreadsheetCell } from '../lib/export.js';
 import { Secret, TOTP } from 'otpauth';
 import { signAdminAccessToken, signImpersonationAccessToken, signMemberAccessToken } from '../lib/jwt.js';
 import { computeHmacHex, computeOtpHmac, computeOtpPayloadHash, verifyAndConsumeOtpChallenge } from '../lib/otp.js';
+import { hostMatchesAdminDomain } from '../plugins/auth-guards.js';
 import { withTx } from '../lib/db.js';
 
 interface FakeUser {
@@ -764,6 +765,8 @@ describe('Vantora API v3.0 Security & Domain Tests', () => {
       COOKIE_SECURE: 'true',
       REDIS_MODE: 'redis',
       REDIS_URL: 'redis://redis:6379',
+      APP_DOMAIN: 'portal.vantora.io',
+      ADMIN_DOMAIN: 'ops.vantora.io',
       PORTAL_PUBLIC_ORIGIN: 'https://portal.vantora.io',
       ADMIN_PUBLIC_ORIGIN: 'https://ops.vantora.io',
       MEMBER_JWT_SECRET: 'prod-member-jwt-secret-key-min-32-chars-xxxxxxxx-1',
@@ -773,6 +776,23 @@ describe('Vantora API v3.0 Security & Domain Tests', () => {
       DATA_ENCRYPTION_KEY: 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210',
     };
     expect(() => parseEnv(baseProd)).not.toThrow();
+    expect(() =>
+      parseEnv({
+        ...baseProd,
+        APP_DOMAIN: 'vantora.client.flexymarkets.com',
+        ADMIN_DOMAIN: 'vantora.admin.flexymarkets.com',
+        PORTAL_PUBLIC_ORIGIN: 'https://vantora.client.flexymarkets.com',
+        ADMIN_PUBLIC_ORIGIN: 'https://vantora.admin.flexymarkets.com',
+      }),
+    ).not.toThrow();
+    expect(() => parseEnv({ ...baseProd, APP_DOMAIN: '' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, APP_DOMAIN: 'https://vantora.client.flexymarkets.com' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, APP_DOMAIN: 'localhost:3000' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, ADMIN_DOMAIN: 'vantora.admin.flexymarkets.com/console' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, ADMIN_DOMAIN: '127.0.0.1' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, ADMIN_DOMAIN: 'ops.localhost:3000' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, PORTAL_PUBLIC_ORIGIN: 'http://vantora.client.flexymarkets.com' })).toThrow();
+    expect(() => parseEnv({ ...baseProd, ADMIN_PUBLIC_ORIGIN: 'http://vantora.admin.flexymarkets.com' })).toThrow();
     expect(() => parseEnv({ ...baseProd, ENFORCE_ADMIN_TOTP: 'false' })).toThrow();
     expect(() => parseEnv({ ...baseProd, ENFORCE_ADMIN_HOST: 'false' })).toThrow();
     expect(() => parseEnv({ ...baseProd, DEV_LOG_OTP: 'true' })).toThrow();
@@ -781,6 +801,25 @@ describe('Vantora API v3.0 Security & Domain Tests', () => {
     expect(() => parseEnv({ ...baseProd, REDIS_MODE: 'memory' })).toThrow();
     expect(() => parseEnv({ ...baseProd, PORTAL_PUBLIC_ORIGIN: 'https://localhost:3000' })).toThrow();
     expect(() => parseEnv({ ...baseProd, ADMIN_PUBLIC_ORIGIN: 'https://127.0.0.1:3000' })).toThrow();
+  });
+
+  it('matches custom ADMIN_DOMAIN subdomains cleanly and normalizes scheme/path/port', () => {
+    const customProdCfg = {
+      ADMIN_DOMAIN: '  HTTPS://Vantora.Admin.FlexyMarkets.com:443/console?x=1  ',
+      NODE_ENV: 'production' as const,
+      ALLOW_LOCAL_OPS_PATH: false,
+    };
+    expect(hostMatchesAdminDomain('vantora.admin.flexymarkets.com', customProdCfg)).toBe(true);
+    expect(hostMatchesAdminDomain('vantora.admin.flexymarkets.com:443', customProdCfg)).toBe(true);
+    expect(hostMatchesAdminDomain('vantora.client.flexymarkets.com', customProdCfg)).toBe(false);
+    expect(hostMatchesAdminDomain('ops.localhost', customProdCfg)).toBe(false);
+    expect(
+      hostMatchesAdminDomain('[::1]:3000', {
+        ADMIN_DOMAIN: 'https://[::1]:3000/ops',
+        NODE_ENV: 'production',
+        ALLOW_LOCAL_OPS_PATH: false,
+      }),
+    ).toBe(true);
   });
 
   it('trusts x-forwarded-host only from TRUSTED_PROXY_CIDRS for admin host routing', async () => {

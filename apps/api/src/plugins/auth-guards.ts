@@ -273,9 +273,16 @@ export function hostMatchesAdminDomain(
 ): boolean {
   if (!hostHeader) return false;
   const rawHost = hostHeader.trim().toLowerCase();
-  const host = rawHost.startsWith('[') ? rawHost.slice(0, rawHost.indexOf(']') + 1) : (rawHost.split(':')[0] ?? '');
-  const rawTarget = cfg.ADMIN_DOMAIN.trim().toLowerCase();
-  const target = rawTarget.startsWith('[') ? rawTarget.slice(0, rawTarget.indexOf(']') + 1) : (rawTarget.split(':')[0] ?? '');
+  const hostBracketEnd = rawHost.startsWith('[') ? rawHost.indexOf(']') : -1;
+  const host = rawHost.startsWith('[')
+    ? (hostBracketEnd === -1 ? rawHost : rawHost.slice(0, hostBracketEnd + 1))
+    : (rawHost.split(':')[0] ?? '');
+  const rawTarget = cfg.ADMIN_DOMAIN.trim().toLowerCase().replace(/^https?:\/\//, '');
+  const targetAuthority = (rawTarget.split(/[/?#]/)[0] ?? '').trim();
+  const targetBracketEnd = targetAuthority.startsWith('[') ? targetAuthority.indexOf(']') : -1;
+  const target = targetAuthority.startsWith('[')
+    ? (targetBracketEnd === -1 ? targetAuthority : targetAuthority.slice(0, targetBracketEnd + 1))
+    : (targetAuthority.split(':')[0] ?? '');
   if (!host || !target) return false;
   if (host === target) return true;
   if (cfg.NODE_ENV !== 'production' && host === 'ops.localhost') return true;

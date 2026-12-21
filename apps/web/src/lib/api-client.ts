@@ -57,6 +57,7 @@ function getRefreshScope(path: string): "member" | "admin" {
     const pathname = window.location.pathname.toLowerCase();
     if (
       host.startsWith("ops.") ||
+      host.includes(".admin.") ||
       pathname === "/console" ||
       pathname.startsWith("/console/")
     ) {

@@ -188,12 +188,56 @@ const envSchema = z
           message: 'REDIS_URL (or REDIS_QUEUE_URL) is required when NODE_ENV=production',
         });
       }
+      for (const [field, rawDomain] of [
+        ['APP_DOMAIN', cfg.APP_DOMAIN],
+        ['ADMIN_DOMAIN', cfg.ADMIN_DOMAIN],
+      ] as const) {
+        const domain = rawDomain.trim().toLowerCase();
+        const endBracket = domain.startsWith('[') ? domain.indexOf(']') : -1;
+        const bareHost = domain.startsWith('[')
+          ? (endBracket === -1 ? domain : domain.slice(0, endBracket + 1))
+          : (domain.split(':')[0] ?? '');
+        if (!domain || domain.includes('://') || domain.includes('/')) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [field],
+            message: `${field} must be a non-empty bare hostname (no scheme or path) when NODE_ENV=production`,
+          });
+        } else if (
+          bareHost === 'localhost' ||
+          bareHost === '127.0.0.1' ||
+          bareHost === '::1' ||
+          bareHost === '[::1]' ||
+          bareHost.endsWith('.localhost')
+        ) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [field],
+            message: `${field} cannot be localhost or 127.0.0.1 when NODE_ENV=production`,
+          });
+        }
+      }
       for (const [field, rawOrigin] of [
         ['PORTAL_PUBLIC_ORIGIN', cfg.PORTAL_PUBLIC_ORIGIN],
         ['ADMIN_PUBLIC_ORIGIN', cfg.ADMIN_PUBLIC_ORIGIN],
       ] as const) {
+        if (!rawOrigin.trim().toLowerCase().startsWith('https://')) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [field],
+            message: `${field} must start with https:// when NODE_ENV=production`,
+          });
+          continue;
+        }
         try {
           const parsedUrl = new URL(rawOrigin);
+          if (parsedUrl.protocol !== 'https:') {
+            ctx.addIssue({
+              code: 'custom',
+              path: [field],
+              message: `${field} must use https:// when NODE_ENV=production`,
+            });
+          }
           const host = parsedUrl.hostname.toLowerCase();
           if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') {
             ctx.addIssue({

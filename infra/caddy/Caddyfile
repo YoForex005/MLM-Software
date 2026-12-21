@@ -34,10 +34,9 @@
   }
 }
 
-# 0. Canonical apex redirect (www -> portal)
-www.{$APP_DOMAIN} {
-  redir https://{$APP_DOMAIN}{uri} permanent
-}
+# 0. Optional canonical www -> apex redirect
+# Add a `www.{$APP_DOMAIN}` block only for apex domains that have `www.` DNS records.
+# Deep subdomains (e.g., vantora.client.flexymarkets.com) must omit `www.` to avoid ACME NXDOMAIN errors.
 
 # 1. Member Portal Host (wrapped in route{} to defeat sortRoutes reordering!)
 {$APP_DOMAIN} {
