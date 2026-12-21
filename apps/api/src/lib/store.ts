@@ -128,7 +128,7 @@ export function createStores(cfg: AppEnv): StoreBundle {
   });
   const cacheClient = new Redis(cacheUrl, {
     maxRetriesPerRequest: 2,
-    enableReadyCheck: true,
+    enableReadyCheck: false,
     lazyConnect: true,
   });
 

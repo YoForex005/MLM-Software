@@ -18,7 +18,7 @@ export async function processLegVolumeBatch(batchLimit = 500): Promise<number> {
   const safeLimit = Math.min(500, Math.max(1, batchLimit));
   return withTx(async (client) => {
     const res = await client.query<{ processed_count: string }>(
-      `WITH batch AS (
+      `WITH RECURSIVE batch AS (
          SELECT id, beneficiary_user_id, event_type, period_month, amount
          FROM public.leg_volume_events
          WHERE processed_at IS NULL
