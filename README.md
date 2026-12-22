@@ -106,7 +106,7 @@ flowchart TB
 │   └── scripts/              # install-linux-deps.sh, deploy.sh, backup-db.sh, restore-drill.sh, firewall-ufw.sh
 ├── scripts/                  # Local dev helpers (dev-postgres.ps1, export-brand-assets.py)
 ├── docs/                     # Architecture v3.0, Design System v1.2, Ajaraa Parity Spec v2.0
-├── .github/workflows/ci.yml  # Native ubuntu-latest CI: build, typecheck, lint, PG16 tests, Caddy validate
+├── .github/workflows/ci.yml  # Native ubuntu-latest CI + auto-deploy to bare-metal VPS on main
 ├── .env.example              # Environment template (production secrets split into /etc/vantora/*.env)
 └── AGENTS.md                 # Permanent workspace engineering, token-only, logo, and financial rules
 ```
@@ -224,18 +224,36 @@ Sets `default deny incoming`, `default allow outgoing`, and allows only `22/tcp`
 ### 4. Deploy (`infra/scripts/deploy.sh`)
 
 ```bash
-# Pre-deploy age backup -> record rollback SHA -> git pull --ff-only ->
+# flock lock -> isolated Node 24 PATH -> optional pre-deploy age backup ->
+# record rollback SHA -> fetch & checkout as vantora ->
 # pnpm install --frozen-lockfile -> build shared/db/api/web ->
-# copy Next.js standalone static/public assets -> db:migrate ->
+# copy Next.js standalone static/public assets -> idempotent db:migrate ->
 # systemctl restart vantora-worker vantora-api vantora-web ->
-# caddy validate && systemctl reload caddy -> local /healthz + /readyz checks
-sudo bash /opt/vantora/infra/scripts/deploy.sh
+# reverse proxy check (nginx -t OR caddy validate & reload, no overwrite) ->
+# local /healthz + /readyz checks (journalctl dump on failure)
+sudo bash /opt/vantora/app/infra/scripts/deploy.sh
 ```
 
 ### 5. Encrypted Backups & Native Restore Drills
 
 - **Hourly backup (`infra/scripts/backup-db.sh`):** Runs native `pg_dump -Fc --no-owner --no-privileges`, checks archive TOC with `pg_restore --list`, encrypts asymmetrically with `age`, writes SHA-256 checksums, uploads to Backblaze B2 Object Lock via `rclone`, and pings `BACKUP_DEADMAN_PING_URL` (`RPO <= 1h`).
 - **Restore drill (`infra/scripts/restore-drill.sh`):** Downloads `latest.dump.age`, verifies SHA-256, decrypts, restores into an isolated temporary native PostgreSQL database `vantora_restore_drill` on `127.0.0.1` (auto-dropped on `EXIT`, never touching production), and asserts zero unbalanced/orphan ledger transactions and zero `cached_balance` drift.
+
+### 6. CI/CD Auto-Deploy (GitHub Actions -> Bare-Metal Linux)
+
+Every push to `main` (and manual `workflow_dispatch` on `main`) runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) with **zero Docker** in CI or production:
+
+- **Triggers & concurrency:** `push` to `main`/`master`, `pull_request` to `main`/`master`, and `workflow_dispatch`. Stale runs are canceled only for pull requests so production deploys on `main` never abort mid-flight.
+- **Required gates before deploy:** `quality-and-build`, `db-and-api-tests` (native PostgreSQL 16 + least-privilege `vantora_app`), and `caddy-validate` must all pass before the `deploy` job starts.
+- **Repository secrets (`production` environment):**
+  - `DEPLOY_HOST` — VPS hostname or IPv4 address
+  - `DEPLOY_PORT` — SSH port (optional; defaults to `22`)
+  - `DEPLOY_USER` — dedicated deploy SSH user
+  - `DEPLOY_SSH_KEY` — private SSH key loaded via stdin into an ephemeral `ssh-agent` (never written to disk or echoed)
+  - `DEPLOY_KNOWN_HOSTS` — pinned SSH host key line(s) enforced with `StrictHostKeyChecking=yes`
+  - If any required secret is missing (e.g., on forks/mirrors), the `deploy` job logs a notice and skips cleanly so CI stays green.
+- **Restricted SSH forced-command wrapper (`/usr/local/bin/vantora-ci-deploy`):** The deploy key invokes only the forced-command wrapper on the VPS, forwarding the verified 40-character `${GITHUB_SHA}` to `infra/scripts/deploy.sh` (serialized via `flock` on `/tmp/vantora-deploy.lock`).
+- **Zero-Docker deployment & verification flow:** `deploy.sh` prepends `/opt/vantora/node24/bin` (leaving `/usr/local/bin/node` untouched), runs git/pnpm/builds as `vantora` (sourcing `/etc/vantora/web.env` for Next.js standalone build), runs idempotent `pnpm db:migrate` when `/etc/vantora/migrator.env` defines `DATABASE_MIGRATOR_URL`, restarts only `vantora-worker`, `vantora-api`, and `vantora-web`, validates active Nginx (`nginx -t` without overwriting configs) or Caddy, verifies local loopback health endpoints (`:4000/healthz`, `:4000/readyz`, `:4001/readyz`, `:3000/api/healthz` with `journalctl` dump on failure), and then the runner verifies live HTTPS routes and host isolation (`200` on client `/signin` and `/api/healthz`, `404` on client `/console`, `200` on admin `/console/login`, `404` on admin `/signin`).
 
 ---
 

@@ -5,10 +5,11 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -167,3 +168,91 @@ jobs:
           sudo chown "$(id -u):$(id -g)" /var/log/caddy
           caddy validate --config infra/caddy/Caddyfile --adapter caddyfile
           caddy adapt --pretty --config infra/caddy/Caddyfile --adapter caddyfile
+
+  deploy:
+    name: Auto-Deploy to Production VPS
+    needs: [quality-and-build, db-and-api-tests, caddy-validate]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://vantora.client.flexymarkets.com
+
+    steps:
+      - name: Check deployment secrets
+        id: check-secrets
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [[ -n "${DEPLOY_HOST}" && -n "${DEPLOY_USER}" && -n "${DEPLOY_SSH_KEY}" && -n "${DEPLOY_KNOWN_HOSTS}" ]]; then
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+            echo "All required deployment secrets are configured."
+          else
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice title=Deploy skipped::One or more required repository secrets (DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS) are not set."
+          fi
+
+      - name: Deploy verified commit to bare-metal VPS
+        if: steps.check-secrets.outputs.configured == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${DEPLOY_KNOWN_HOSTS}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'ssh-agent -k >/dev/null 2>&1 || true; rm -f ~/.ssh/known_hosts' EXIT
+
+          printf '%s\n' "${DEPLOY_SSH_KEY}" | tr -d '\r' | ssh-add - >/dev/null
+
+          ssh \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="${HOME}/.ssh/known_hosts" \
+            -o BatchMode=yes \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=4 \
+            -p "${DEPLOY_PORT:-22}" \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "${TARGET_SHA}"
+
+      - name: Verify live HTTPS endpoints and host isolation
+        if: steps.check-secrets.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          check_status() {
+            local url="$1"
+            local expected="$2"
+            local actual=""
+            local attempt
+            for attempt in 1 2 3 4 5; do
+              actual="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "${url}" || echo "000")"
+              if [[ "${actual}" == "${expected}" ]]; then
+                echo "[verify] OK ${actual} ${url}"
+                return 0
+              fi
+              echo "[verify] Attempt ${attempt}/5 got HTTP ${actual} (expected ${expected}) for ${url}; retrying in 3s..."
+              sleep 3
+            done
+            echo "[verify] ERROR: Expected HTTP ${expected} from ${url}, got ${actual}" >&2
+            return 1
+          }
+
+          check_status "https://vantora.client.flexymarkets.com/signin" "200"
+          check_status "https://vantora.client.flexymarkets.com/api/healthz" "200"
+          check_status "https://vantora.client.flexymarkets.com/console" "404"
+          check_status "https://vantora.admin.flexymarkets.com/console/login" "200"
+          check_status "https://vantora.admin.flexymarkets.com/signin" "404"
