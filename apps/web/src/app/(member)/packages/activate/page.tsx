@@ -225,7 +225,7 @@ export default function ActivatePackagePage() {
               <div className="flex-1">
                 <Input
                   label="Beneficiary User ID"
-                  placeholder="VNT100001 or MFX..."
+                  placeholder="VNT1000001 or MFX..."
                   value={targetCode}
                   onChange={(e) => {
                     setTargetCode(e.target.value);

@@ -1,3 +1,4 @@
+import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export type StatusTone =
@@ -114,21 +115,43 @@ function formatStatusLabel(status: string): string {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
+const LIVE_DOT_STATUSES = new Set([
+  "live",
+  "online",
+  "connected",
+  "streaming",
+]);
+
 export function StatusChip({ status, label, tone, className }: StatusChipProps) {
   const resolvedTone = tone ?? inferTone(status);
   const styles = TONE_CLASSES[resolvedTone];
+  const statusKey = status.trim().toLowerCase();
+  const labelKey = label?.trim().toLowerCase();
+  const showCheckIcon =
+    resolvedTone === "success" &&
+    !LIVE_DOT_STATUSES.has(statusKey) &&
+    !(labelKey !== undefined && LIVE_DOT_STATUSES.has(labelKey));
+
   return (
     <span
       className={cn(
-        "inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-sm border px-2 text-[11.5px] font-medium leading-none whitespace-nowrap",
+        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-semibold tracking-[0.02em] leading-none whitespace-nowrap",
         styles.chip,
         className
       )}
     >
-      <span
-        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", styles.dot)}
-        aria-hidden="true"
-      />
+      {showCheckIcon ? (
+        <CheckCircle2
+          className="h-3 w-3 shrink-0"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      ) : (
+        <span
+          className={cn("h-1.5 w-1.5 shrink-0 rounded-full", styles.dot)}
+          aria-hidden="true"
+        />
+      )}
       <span>{label ?? formatStatusLabel(status)}</span>
     </span>
   );

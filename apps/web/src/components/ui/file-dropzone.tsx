@@ -70,7 +70,7 @@ export function FileDropzone({
           handleCandidate(dropped);
         }}
         className={cn(
-          "flex flex-col items-center justify-center rounded-md border border-dashed px-4 py-6 text-center transition-colors",
+          "flex flex-col items-center justify-center rounded-xl border border-dashed px-5 py-7 text-center transition-colors",
           disabled
             ? "cursor-not-allowed border-border-default bg-input opacity-48"
             : dragging
@@ -115,7 +115,7 @@ export function FileDropzone({
       </div>
 
       {file ? (
-        <div className="flex items-center justify-between gap-3 rounded-sm border border-border-default bg-surface-1 px-3 py-2">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-border-default bg-surface-1 px-3 py-2">
           <div className="flex min-w-0 items-center gap-2.5">
             <FileText
               className="h-4 w-4 shrink-0 text-brand-interactive"
@@ -135,7 +135,7 @@ export function FileDropzone({
             type="button"
             onClick={() => handleCandidate(null)}
             aria-label={`Remove ${file.name}`}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
           </button>

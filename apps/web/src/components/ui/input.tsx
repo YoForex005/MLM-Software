@@ -60,11 +60,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "h-[34px] w-full rounded-sm border bg-input px-2.5 text-[13px] text-foreground placeholder:text-foreground-tertiary transition-colors max-md:h-[44px]",
+            "h-[38px] w-full rounded-lg border bg-input px-3 text-[13px] text-foreground placeholder:text-foreground-tertiary transition-colors max-md:h-[44px]",
             error
               ? "border-status-danger-border"
               : "border-border-default hover:border-border-strong focus:border-border-accent-strong",
-            isPassword ? "pr-9 max-md:pr-11" : "",
+            isPassword ? "pr-10 max-md:pr-11" : "",
             "disabled:cursor-not-allowed disabled:opacity-48",
             className
           )}
@@ -75,7 +75,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             type="button"
             onClick={() => setRevealed((prev) => !prev)}
             aria-label={revealed ? "Hide password" : "Show password"}
-            className="absolute right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-xs text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground max-md:right-0 max-md:h-11 max-md:w-11"
+            className="absolute right-1.5 inline-flex h-7 w-7 items-center justify-center rounded-md text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground max-md:right-0 max-md:h-11 max-md:w-11"
           >
             {revealed ? (
               <EyeOff className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -419,7 +419,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             onClick={() => (open ? setOpen(false) : openMenu())}
             onKeyDown={handleKeyDown}
             className={cn(
-              "flex h-[34px] w-full items-center justify-between gap-2 rounded-sm border bg-input px-2.5 text-left text-[13px] text-foreground transition-colors max-md:h-[44px]",
+              "flex h-[38px] w-full items-center justify-between gap-2 rounded-lg border bg-input px-3 text-left text-[13px] text-foreground transition-colors max-md:h-[44px]",
               error
                 ? "border-status-danger-border"
                 : open
@@ -447,7 +447,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               id={listboxId}
               role="listbox"
               aria-label={ariaLabel ?? label}
-              className="absolute left-0 z-50 mt-1 max-h-60 w-full min-w-[168px] overflow-y-auto rounded-md border border-border-strong bg-surface-elevated p-1 shadow-popover"
+              className="absolute left-0 z-(--z-popover) mt-1.5 max-h-60 w-full min-w-[168px] overflow-y-auto rounded-xl border border-border-default bg-surface-elevated p-1.5 shadow-popover"
             >
               {options.map((opt, idx) => {
                 const isSelected = opt.value === currentValue;
@@ -470,7 +470,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
                       }}
                       onClick={() => selectOption(opt)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] transition-colors",
+                        "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] transition-colors",
                         opt.disabled
                           ? "cursor-not-allowed opacity-48"
                           : isSelected

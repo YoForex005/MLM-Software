@@ -29,10 +29,10 @@ export function SegmentedToggle({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "rounded-md border border-border-default bg-input p-[2px]",
+        "rounded-lg border border-border-subtle bg-surface-2 p-0.5",
         wrap
-          ? "flex min-h-[30px] w-full flex-wrap items-center gap-1"
-          : "inline-flex h-[30px] items-center gap-0.5",
+          ? "flex min-h-8 w-full flex-wrap items-center gap-0.5"
+          : "inline-flex h-8 items-center gap-0.5",
         className
       )}
     >
@@ -46,10 +46,10 @@ export function SegmentedToggle({
             aria-checked={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "inline-flex h-6 items-center justify-center rounded-sm border px-2.5 text-[12.5px] font-medium leading-none whitespace-nowrap transition-colors",
+              "inline-flex h-[26px] items-center justify-center rounded-md border px-2.5 text-[12.5px] leading-none whitespace-nowrap tabular-nums transition-colors",
               active
-                ? "border-border-strong bg-surface-elevated text-foreground"
-                : "border-transparent bg-transparent text-foreground-tertiary hover:text-foreground"
+                ? "border-border-default bg-surface-1 font-semibold text-foreground shadow-card"
+                : "border-transparent bg-transparent font-medium text-foreground-tertiary hover:text-foreground"
             )}
           >
             {opt.label}

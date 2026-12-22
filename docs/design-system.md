@@ -1,31 +1,33 @@
 # Vantora Asset Management — Design System & UI/UX Reference Manual
 
-> **Status:** Permanent Source of Truth (v1.2)
+> **Status:** Permanent Source of Truth (v2.0 — Client-Approved Institutional Fintech Architecture)
 > **Framework Baseline:** Next.js `>= 16.5.2` (App Router, `proxy.ts`, React `>= 19.2.4`) · Tailwind CSS `>= 4.3.5` · aligned with `docs/architecture.md` v3.0
 > **Applies to:** All Member, Admin (`ops.*`), Auth, Marketing, Email, and Documentation interfaces built in `d:\MLM`
 > **Workspace Enforcement:** Summarized and enforced automatically via [AGENTS.md](../AGENTS.md)
 > **Source Assets:**
 > - Brand Master: [VANTORA_Logo_8K_Original_Unchanged.png](../VANTORA_Logo_8K_Original_Unchanged.png)
-> - Reference Capture 1 (Shell, Settings Cards, Toggles, Editorial & Hairline Table): [reference-ui-general-and-table.jpg](./references/reference-ui-general-and-table.jpg)
-> - Reference Capture 2 (Header, Dropdowns, Recessed Input, Donut Rings, Metadata): [reference-ui-models-and-controls.jpg](./references/reference-ui-models-and-controls.jpg)
+> - **Client-Approved Dashboard Skeleton (v2.0):** [reference-client-dashboard-full.jpg](./references/reference-client-dashboard-full.jpg)
+> - **Client-Approved Expanded Accordion Sidebar (v2.0):** [reference-client-sidebar-expanded.png](./references/reference-client-sidebar-expanded.png)
+> - Archived Secondary Reference 1 (Settings Cards, Toggles, Editorial): [reference-ui-general-and-table.jpg](./references/reference-ui-general-and-table.jpg)
+> - Archived Secondary Reference 2 (Dropdowns, Recessed Input, Donut Rings): [reference-ui-models-and-controls.jpg](./references/reference-ui-models-and-controls.jpg)
 
 ---
 
 ## 1. Design Philosophy & Institutional Character
 
-Vantora Asset Management presents private-wealth and portfolio-network infrastructure with **quiet obsidian restraint**: neutral graphite dark surfaces, razor-thin `1px` hairlines, generous breathing room, crisp sentence-case typography, disciplined brushed champagne gold (`H: 35°–38°`), and high-precision tabular numerals.
+Vantora Asset Management pairs a **client-approved modern institutional fintech dashboard architecture** (spacious `16px`-rounded outer section cards, `12px`-rounded recessed inner panels, `56px` sticky utility navbar, collapsible accordion sidebar with hollow-circle sub-items, live ticker strip, dual account panels, 7/5 analytics split, tabbed activity widget, rounded Recent Activity table, and multi-column footer) with **Vantora's Obsidian & Champagne Gold brand system** (dark obsidian default + warm alabaster & burnished bronze light-mode parity).
 
 **Core Principles:**
-1. **Clarity over ornament.** Flat hairline containment replaces heavy shadows, glowing cards, neon accents, and nested "box soup."
-2. **Gold is earned, not painted.** Brushed champagne gold signals brand identity, active selection, primary actions, and key focal links — never giant flat backgrounds, table fills, or shouty banner bars.
-3. **Institutional typography.** Compact `13px` UI density, `Inter` + `JetBrains Mono`, sentence-case table headers, and mandatory `tabular-nums` on every financial figure.
-4. **Honest visual hierarchy.** Use alignment, whitespace, hairline separation, and inline `font-weight: 600` emphasis before reaching for pills or badges.
-5. **Dark-first with full light parity.** Dark obsidian is the default experience; light mode provides a warm alabaster & burnished bronze twin with equivalent WCAG contrast.
+1. **Spacious institutional hierarchy.** Elevated `16px` (`rounded-2xl`) section cards frame calm `12px` (`rounded-xl`) recessed inner panels (`bg-surface-2`) separated by `1px` hairlines and generous breathing room — max 2 container tiers, zero heavy drop shadows, zero uncontrolled box-soup.
+2. **Gold is earned, not painted.** Brushed champagne gold (`H: 35°–38°`) signals brand identity, active navigation accents, primary CTAs, and key focal links — **never** third-party Flexy green, giant flat loud backgrounds, or neon highlights.
+3. **Modern fintech typography.** `Plus Jakarta Sans` (primary UI/display) + `Inter` (fallback) + `JetBrains Mono` (IDs, hashes, codes), with mandatory `tabular-nums` on every financial figure.
+4. **Honest visual restraint.** Horizontal-only table dividers, zero vertical borders, zero zebra striping, crisp hairline status chips (max 1 per row), and zero card jump/scale animations.
+5. **Dark-first with full light parity.** Dark obsidian is the default experience; light mode provides a warm alabaster & burnished bronze twin with ultra-subtle `--elevation-card` depth and equivalent WCAG contrast.
 
 ### Reference Asset Governance
-- The two archived screenshots in `docs/references/` establish **structural proportions, surface calmness, hairline grouping, control geometry, and horizontal-only table density** normalized to `1×` CSS pixels.
-- **Do not copy** text, product names, avatars, or incidental third-party application content visible in those captures.
-- **Never clone third-party reference applications visually** (such as Ajaraa or any external MLM/dashboard benchmark). Extract only verified business workflows, calculations, and domain logic, then render **100% of Member and Admin UI** strictly through the Vantora Design System.
+- **`reference-client-dashboard-full.jpg` & `reference-client-sidebar-expanded.png` (v2.0 Primary):** Establish the client-approved structural layout, typography rhythm, card rounding, `56px` utility navbar, `252px`/`68px` accordion sidebar with vertical hairline guide + `14px` hollow circle (`○`) sub-items, and 8-band dashboard composition.
+- **`reference-ui-general-and-table.jpg` & `reference-ui-models-and-controls.jpg` (Archived Secondary):** Retained for settings rows, 2-column selectable mode cards, donut rings, and recessed form controls.
+- **STRICT ZERO-LEAK RULE:** **Never** copy Flexy Markets green (`#084a3d` / emerald brand fills), logos, names (`Flexy Markets`, `RTX5`, `DV.net`, `support@flexymarkets.com`, etc.), or Ajaraa UI/copy into production Vantora code. Replicate **only** verified Ajaraa business workflows/calculations rendered **100%** through Vantora's Obsidian & Champagne Gold Design System.
 
 ---
 
@@ -147,7 +149,7 @@ All gold tokens are locked strictly within hue **`H: 35°–38°`** (champagne g
 | `--gold-800` | `#573c0e` | Dark bevel shadow | — | — | Decorative logo/bevel depth only |
 | `--gold-900` | `#33230a` | Deep obsidian bronze well | — | — | Decorative recessed emblem backdrop / subtle radial glow |
 
-> **Chromatic Restraint Rule:** Do not introduce neon cyan, electric purple, hot pink, bright crypto-lime, or generic SaaS cobalt blue (`#2563eb`). All status and accent hues remain desaturated and institutional.
+> **Chromatic Restraint Rule:** Do not introduce third-party Flexy green (`#084a3d` / emerald brand buttons/logos), neon cyan, electric purple, hot pink, bright crypto-lime, or generic SaaS cobalt blue (`#2563eb`). All status hues remain desaturated and institutional; `--status-success-*` is reserved strictly for semantic positive/completed/verified/gain states — never primary brand buttons, active nav fills, or logo emblems.
 
 ---
 
@@ -162,7 +164,7 @@ Define this token layer in **`apps/web/src/app/globals.css`** (canonical tokens 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   Vantora Asset Management — Design Tokens v1.2
+   Vantora Asset Management — Design Tokens v2.0
    Dark-First Default (:root & [data-theme="dark"]) + Light Mode Parity
    ========================================================================== */
 
@@ -260,8 +262,9 @@ Define this token layer in **`apps/web/src/app/globals.css`** (canonical tokens 
   --ring-danger: var(--status-danger-ring);
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-accent-strong);
 
-  /* 8. Elevation (flat cards; shadows strictly for floating layers — mapped via @theme inline to --shadow-*) */
+  /* 8. Elevation (dark cards flat; light cards ultra-subtle --elevation-card; shadows for floating layers) */
   --elevation-none: none;
+  --elevation-card: none;
   --elevation-popover: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px var(--border-default);
   --elevation-modal: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--border-default);
   --elevation-elevated: var(--elevation-popover);
@@ -281,18 +284,20 @@ Define this token layer in **`apps/web/src/app/globals.css`** (canonical tokens 
   --space-10: 40px;
   --space-20: 80px;
 
-  /* 10. Radii (nested step-down) */
+  /* 10. Radii (v2.0 aligned 1:1 with Tailwind v4 rounded-* utilities) */
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;     /* Controls, pills, inputs (rounded-lg) */
+  --radius-xl: 12px;    /* Recessed inner panels, ticker cards (rounded-xl) */
+  --radius-2xl: 16px;   /* Outer elevated section cards (rounded-2xl) */
   --radius-full: 9999px;
 
-  /* 11. Layout Dimensions */
-  --topbar-height: 40px;
+  /* 11. Layout Dimensions (v2.0 Institutional Shell) */
+  --topbar-height: 56px;
   --subbar-height: 44px;
-  --sidebar-width: 248px;
+  --sidebar-width: 252px;
+  --sidebar-collapsed-width: 68px;
   --settings-nav-width: 224px;
   --settings-content-max: 624px;
   --dashboard-content-max: 1440px;
@@ -394,8 +399,9 @@ Define this token layer in **`apps/web/src/app/globals.css`** (canonical tokens 
   --ring-danger: var(--status-danger-ring);
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-accent-strong);
 
-  /* Soft Light Elevation (mapped via @theme inline to --shadow-*) */
+  /* Soft Light Elevation (ultra-subtle card depth + floating layers; mapped via @theme inline to --shadow-*) */
   --elevation-none: none;
+  --elevation-card: 0 1px 2px rgba(20, 18, 16, 0.04), 0 1px 3px rgba(20, 18, 16, 0.03);
   --elevation-popover: 0 12px 28px rgba(20, 18, 16, 0.12), 0 0 0 1px var(--border-default);
   --elevation-modal: 0 24px 56px rgba(20, 18, 16, 0.18), 0 0 0 1px var(--border-default);
   --elevation-elevated: var(--elevation-popover);
@@ -486,20 +492,22 @@ Define this token layer in **`apps/web/src/app/globals.css`** (canonical tokens 
   --color-ring-warning: var(--ring-warning);
   --color-ring-danger: var(--ring-danger);
 
-  /* Typography */
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Typography (v2.0: Plus Jakarta Sans primary + Inter fallback + JetBrains Mono) */
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-inter), "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 
-  /* Radii (literal values avoid circular vars if `inline` is ever changed) */
+  /* Radii (v2.0 aligned 1:1 with Tailwind v4 rounded-sm/md/lg/xl/2xl/full) */
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-full: 9999px;
 
   /* Elevation (distinct --elevation-* sources eliminate self-referencing --shadow-* declarations) */
   --shadow-none: none;
+  --shadow-card: var(--elevation-card);
   --shadow-popover: var(--elevation-popover);
   --shadow-modal: var(--elevation-modal);
   --shadow-elevated: var(--elevation-elevated);
@@ -551,8 +559,8 @@ table th[data-numeric="true"],
 | `--brand-interactive` / `--brand-highlight` | `text-brand-interactive`, `text-brand-highlight` |
 | `--status-*-bg` / `text` / `border` / `solid` / `ring` / `ink` | `bg-status-success-bg`, `text-status-danger-text`, `border-status-warning-border`, `bg-status-info-solid`, `stroke-status-success-ring`, `text-status-success-ink` |
 | `--ring-track` / `--ring-brand` / `--ring-warning` / `--ring-danger` | `stroke-ring-track`, `stroke-ring-brand`, `stroke-ring-warning`, `stroke-ring-danger` |
-| `--radius-xs` .. `--radius-full` | `rounded-xs`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
-| `--elevation-popover` / `--elevation-modal` / `--elevation-elevated` / `--elevation-card-active` | Mapped via `@theme inline` to `--shadow-*` → `shadow-popover`, `shadow-modal`, `shadow-elevated`, `shadow-card-active` |
+| `--radius-xs` .. `--radius-full` | `rounded-xs` (`4px`), `rounded-sm` (`4px`), `rounded-md` (`6px`), `rounded-lg` (`8px`), `rounded-xl` (`12px`), `rounded-2xl` (`16px`), `rounded-full` |
+| `--elevation-card` / `--elevation-popover` / `--elevation-modal` / `--elevation-elevated` / `--elevation-card-active` | Mapped via `@theme inline` to `--shadow-*` → `shadow-card`, `shadow-popover`, `shadow-modal`, `shadow-elevated`, `shadow-card-active` |
 | `--ease-standard` / `--default-transition-duration` / `--duration-fast` (`150ms`) | `ease-standard`, default `150ms` on `transition-*`, or `duration-150` / `duration-(--duration-fast)` |
 
 > **Pre-Alpha Border Opacity Warning:** Do **not** chain Tailwind slash opacity modifiers (e.g., `/50`, such as `border-border-accent-strong/50`) onto pre-alpha `rgba(...)` border tokens, because CSS `color-mix()` multiplies the alpha values together (`0.58 × 0.50 = 0.29`), silently dropping non-text UI contrast below the WCAG 1.4.11 `3:1` threshold. Always use the defined token step (`border-subtle` / `border-default` / `border-strong` / `border-accent` / `border-accent-strong`).
@@ -562,15 +570,16 @@ table th[data-numeric="true"],
 - `@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));` binds Tailwind v4 `dark:*` utilities directly to the SSR `data-theme` attribute so `dark:*` never drifts to the OS `prefers-color-scheme` media query.
 - **Never** inject an inline theme-bootstrap `<script>` or rely on client-only `localStorage` for initial paint.
 - **Optional `system` preference:** Accept `"system"` in the user preference UI; resolve it server-side via the `Sec-CH-Prefers-Color-Scheme` client hint header (`Accept-CH` emitted by Caddy / Next.js `>= 16.5.2` `proxy.ts`) or sync via a lightweight Client Component listener that updates the `vantora_theme` cookie through a Server Action / API call and triggers `router.refresh()`.
-- **Font variable wiring:** Always attach `${inter.variable} ${jetbrainsMono.variable}` onto `<html>` so `--font-sans` and `--font-mono` resolve cleanly inside Tailwind v4.
+- **Font variable wiring:** Always attach `${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}` onto `<html>` so `--font-sans` (`Plus Jakarta Sans` → `Inter` fallback) and `--font-mono` resolve cleanly inside Tailwind v4.
 - Never invert dark PNG assets blindly with CSS `filter: invert(1)`.
 
 ```tsx
 // apps/web/src/app/layout.tsx — Zero inline <script>, strict CSP-safe SSR theme
 import { cookies, headers } from "next/headers";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
+const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plus-jakarta-sans", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains-mono", display: "swap" });
 
@@ -581,7 +590,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = raw === "light" || raw === "dark" ? raw : headerHint === "light" ? "light" : "dark";
 
   return (
-    <html lang="en" data-theme={theme} className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-theme={theme} className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-canvas font-sans text-foreground antialiased">{children}</body>
     </html>
   );
@@ -644,7 +653,8 @@ All pairs below were mathematically verified against WCAG 2.1 relative luminance
 ## 6. Typography & Numeric Precision
 
 ### 6.1 Font Families (loaded via `next/font/google`)
-- **Primary UI Sans:** `Inter` (`weights: 400, 500, 600, 700`, `variable: "--font-inter"`, `display: "swap"`).
+- **Primary UI & Display Sans (v2.0):** `Plus Jakarta Sans` (`weights: 400, 500, 600, 700`, `variable: "--font-plus-jakarta-sans"`, `display: "swap"`).
+- **Fallback UI Sans:** `Inter` (`weights: 400, 500, 600, 700`, `variable: "--font-inter"`, `display: "swap"`).
 - **Monospace Data:** `JetBrains Mono` (`weights: 400, 500, 600`, `variable: "--font-jetbrains-mono"`, `display: "swap"`) — strictly for transaction hashes, wallet addresses, ledger IDs, referral codes, API keys, and app/release versions.
 - **Optional Display Serif (Restricted):** A classical high-contrast serif (e.g., `Cormorant Garamond` or `Cinzel`) may be used **exclusively** for marketing hero or authentication lockup headlines referencing `VANTORA`. **Never** use serif fonts inside dashboard navigation, cards, settings rows, forms, KPI widgets, or data tables.
 
@@ -659,16 +669,19 @@ Apply `font-variant-numeric: tabular-nums` (`tabular-nums` Tailwind utility) on 
 ### 6.3 Normalized 1× CSS Type Scale
 | Role | Size | Weight | Line Height | Tracking | Transform / Notes |
 |---|---|---|---|---|---|
+| **Hero Promo Banner Title** | `22–26px` | `700` | `1.20` | `-0.025em` | Primary dashboard welcome/campaign banner heading (`Plus Jakarta Sans`) |
+| **Hero Liquidity / KPI Figure** | `26–28px` | `700` | `1.15` | `-0.025em` | Primary portfolio balance / liquidity total (`tabular-nums`) |
 | **Editorial / Page Display H1** | `24px` | `600` | `1.25` | `-0.025em` | Report / audit / overview hero title |
 | **Section / Settings H1** | `20–22px` | `600` | `1.25` | `-0.02em` | Workspace page title (e.g., `General`, `Payouts & Limits`) |
-| **Editorial H2** | `16–17px` | `600` | `1.35` | `-0.015em` | Document section breaks (e.g., `Last Check at 08:10 UTC`) |
+| **Card Header Title** | `15–16px` | `600` | `1.30` | `-0.015em` | Outer `16px` section cards (e.g., `Cashflow Analytics`, `Portfolio Overview`) |
 | **Section Title** | `13–14px` | `600` | `1.40` | `-0.01em` | Group heading above hairline containers |
 | **Card / Row Title** | `13px` | `500–600` | `1.35` | `-0.005em` | Left-side label in settings rows and selectable cards |
-| **Nav / Body Copy** | `13px` | `400` (`500` active) | `1.35–1.55` | `0` | `1.35` for nav items; `1.55` for editorial paragraphs |
+| **Nav / Body Copy** | `13px` | `400` (`500` active) | `1.35–1.55` | `0` | `1.35` for nav & accordion items; `1.55` for editorial paragraphs |
 | **Control Label** | `12.5–13px` | `500` | `1.20` | `0` | Segmented pills, dropdown triggers, outline buttons |
 | **Helper / Subtitle** | `12px` | `400` | `1.45` | `0` | `--text-tertiary` descriptive copy under titles/rows |
-| **Table Header** | `12px` | `600` | `1.35` | `0` | **Sentence case** (NOT shouty ALL-CAPS) |
-| **Sidebar Group Eyebrow** | `10–10.5px` | `600` | `1.30` | `+0.06em` | `uppercase`, `--text-tertiary` |
+| **Rounded Table Header Bar** | `11px` | `600` | `1.30` | `+0.05em` | `uppercase`, `--text-tertiary` on recessed `--bg-surface-2` header bar (v2.0 default) |
+| **Compact Audit Table Header** | `12px` | `600` | `1.35` | `0` | Sentence case option for dense technical audit reports |
+| **Sidebar Eyebrow / Footer Group** | `10–10.5px` | `600` | `1.30` | `+0.06em` | `uppercase`, `--text-tertiary` |
 | **Monospace Metadata** | `12–13px` | `400–500` | `1.40` | `0` | `JetBrains Mono`, `tabular-nums` |
 
 ---
@@ -691,52 +704,57 @@ Apply `font-variant-numeric: tabular-nums` (`tabular-nums` Tailwind utility) on 
 | `10` | `40px` | Top chrome bar height, modal footer breathing room |
 | `20` | `80px` | Page bottom scroll cushion / marketing section rhythm |
 
-### 7.2 Radii (Clean Nested Step-Down)
+### 7.2 Radii (v2.0 — Aligned 1:1 with Tailwind v4 Defaults)
 Maintain nested visual harmony: **`innerRadius ≈ max(0, outerRadius - padding)`**.
 
-| Token | Value | Components |
-|---|---|---|
-| `--radius-xs` | `4px` | Tiny code chips, compact checkboxes, scrollbar thumbs |
-| `--radius-sm` | `6px` | Nav active pills, outline buttons, inputs, segmented active thumb |
-| `--radius-md` | `8px` | Grouped hairline containers, 2-col selectable cards, search bar, segmented track, dropdown triggers |
-| `--radius-lg` | `12px` | Modals, floating drawers, quick-command composer bars |
-| `--radius-xl` | `16px` | Hero marketing frames, full-sheet onboarding containers |
-| `--radius-full` | `9999px` | Toggle switches, circular avatars, circular icon/send buttons, progress rings |
+| Token | Value | Tailwind Class | Components |
+|---|---|---|---|
+| `--radius-xs` / `--radius-sm` | `4px` | `rounded-xs` / `rounded-sm` | Tiny code chips, compact checkboxes, scrollbar thumbs |
+| `--radius-md` | `6px` | `rounded-md` | Compact sub-chips, segmented active thumb, table action tags |
+| `--radius-lg` | `8px` | `rounded-lg` | Buttons, inputs, dropdown triggers, search bar, settings grouped rows |
+| `--radius-xl` | `12px` | `rounded-xl` | Recessed inner panels (`bg-surface-2`), ticker cards, KPI sub-tiles, promo footer card, modals |
+| `--radius-2xl` | `16px` | `rounded-2xl` | Elevated outer dashboard section cards, hero banner, Recent Activity table card, footer card |
+| `--radius-full` | `9999px` | `rounded-full` | Toggle switches, status pills, wallet pill, circular V-mark emblem, avatars, `14px` hollow circle indicators |
 
-### 7.3 Flat Elevation & Zero Box-Soup Doctrine
-- **Cards, rows, tables, inputs, and containers carry `box-shadow: none`.** Visual layering comes from surface steps (`#070708` → `#0a0a0c` → `#101012` → `#161619` → `#1c1c20`) plus `1px solid` hairlines.
-- **Elevation shadows are strictly reserved** for floating popovers, dropdown menus, command bars, and modals (`var(--elevation-popover)` / `var(--elevation-modal)` or Tailwind `shadow-popover` / `shadow-modal`).
-- **One Container Per Group:** Place related settings/rows inside **one** `8px`-radius hairline container separated strictly by **internal horizontal `1px solid var(--border-subtle)` dividers**.
-  - **NEVER** nest bordered card inside bordered card inside bordered panel ("box soup").
-  - **NEVER** thicken card borders to `2px` (the only `2px` ring in the product is `:focus-visible`).
+> **v1.2 → v2.0 Radius Migration Note:** v2.0 aligns `--radius-lg` (`8px`), `--radius-xl` (`12px`), and `--radius-2xl` (`16px`) directly with standard Tailwind v4 class expectations so `rounded-2xl` = `16px` outer cards, `rounded-xl` = `12px` recessed inner panels, and `rounded-lg` = `8px` controls.
+
+### 7.3 Elevation & Two-Tier Container Ceiling (Zero Uncontrolled Box-Soup)
+- **Dark mode (default):** Cards, panels, tables, and inputs carry **`--elevation-card: none`**; layering derives from neutral graphite obsidian surface steps (`#070708` → `#0a0a0c` → `#101012` → `#161619` → `#1c1c20`) plus `1px solid` hairlines.
+- **Light mode (`[data-theme="light"]`):** Outer `16px` section cards apply ultra-subtle **`--elevation-card`** (`0 1px 2px rgba(20, 18, 16, 0.04), 0 1px 3px rgba(20, 18, 16, 0.03)`) over warm alabaster `#f7f5f0` with crisp `1px solid var(--border-subtle)` / `var(--border-default)` borders. **Zero heavy drop shadows, zero card jump/scale animations.**
+- **Floating overlays:** Popovers, dropdown menus, command bars, and modals exclusively use `var(--elevation-popover)` / `var(--elevation-modal)` (`shadow-popover` / `shadow-modal`).
+- **Two-Tier Ceiling:** Approved dashboard cards nest at most **2 visual tiers**: an elevated `16px` outer section card (`--bg-surface-1`) framing `12px` recessed inner panels (`--bg-surface-2`) **or** internal horizontal `1px solid var(--border-subtle)` dividers. **Never** nest bordered cards 3+ layers deep ("box soup") and **never** thicken card borders to `2px` (`2px` is reserved exclusively for `:focus-visible`).
 
 ---
 
-## 8. Shell Architecture & Layout Proportions
+## 8. Shell Architecture & Layout Proportions (v2.0)
 
-### 8.1 Primary Dashboard / Data-Table App Shell
+### 8.1 Client-Approved Institutional Dashboard Shell (Member & `ops.*` Admin)
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ [Logo/←→] [Search]    Workspace / Section Breadcrumb       [Bell][?][Avatar]│ 40px (--topbar-height)
-├───────────────┬────────────────────────────────────────────────────────────┤
-│ VANTORA       │ Page Title  ↻                               [Export] [CTA] │ 44px sub-bar / header
-│ [Primary]     │ Muted 1-line operational subtitle                          │
-│  Overview     ├────────────────────────────────────────────────────────────┤
-│  Portfolio    │  Full responsive canvas                                    │
-│  Deposits     │  max-width: 1440px | padding: 24px 32px                    │
-│  Withdrawals  │                                                            │
-│               │  [ KPI strip (flat hairline) ]                             │
-│ NETWORK       │  [ Horizontal-only data table ]                            │
-│  Downline     │                                                            │
-│  Rank Matrix  │                                                            │
-│               │                                                            │
-│ ───────────── │                                                            │
-│ Feedback      │                                                            │
-│ Settings      │                                                            │
-│ (A) Member    │                                                            │
-└───────────────┴────────────────────────────────────────────────────────────┘
-  240–260px
-  (--bg-sidebar)
+│ [≡] (V)                    [Wallet $0.00] [◐] [🌐 EN] [?] [🔔] [⊞] (A)   │ 56px (--topbar-height)
+├──────────────────┬─────────────────────────────────────────────────────────┤
+│ [⊞ Dashboard]    │  max-width: 1440px | padding: 20px 24px | gap: 16–20px  │
+│ [⇅ Portfolio  ^] │  ┌───────────────────────────────────────────────────┐  │
+│   │ ○ Overview   │  │ 1. Hero Promo Banner (16px card, gold CTA + art)  │  │
+│   │ ○ Accounts   │  └───────────────────────────────────────────────────┘  │
+│   │ ○ Plans      │  [2. 5-Item Live Metrics Ticker Strip (12px cards)]     │
+│   │ ○ Requests   │  ┌───────────────────────────────────────────────────┐  │
+│ [▤ Wallet     v] │  │ 3. Dual Account Panel (12px) | Quick-Start (12px) │  │
+│ [📊 Analytics v] │  └───────────────────────────────────────────────────┘  │
+│ [✦ Benefits   v] │  [4. Slim Quick-Access Bar (16px card)]                 │
+│ [? Support    v] │  ┌──────────────────────────┐ ┌──────────────────────┐  │
+│ [⚙ Settings   v] │  │ 5a. Cashflow Chart (7/12)│ │ 5b. Portfolio (5/12) │  │
+│ [↪ Logout]       │  └──────────────────────────┘ └──────────────────────┘  │
+│                  │  ┌───────────────────────────────────────────────────┐  │
+│ ┌──────────────┐ │  │ 6. Tabbed Activity Widget (3 KPIs + underline tab)│  │
+│ │ Refer & Earn │ │  └───────────────────────────────────────────────────┘  │
+│ └──────────────┘ │  ┌───────────────────────────────────────────────────┐  │
+│ ──────────────── │  │ 7. Recent Activity Table (16px, uppercase 11px th)│  │
+│       «          │  └───────────────────────────────────────────────────┘  │
+└──────────────────┴─────────────────────────────────────────────────────────┘
+  252px expanded      ┌───────────────────────────────────────────────────┐
+  68px collapsed      │ 8. Institutional Multi-Column Footer Card (16px)  │
+  (--bg-sidebar)      └───────────────────────────────────────────────────┘
 ```
 
 ### 8.2 Master-Detail / Settings 2-Column Shell
@@ -774,21 +792,33 @@ Maintain nested visual harmony: **`innerRadius ≈ max(0, outerRadius - padding)
 
 ---
 
-## 10. All 11 Reference Component Blueprints
+## 10. Component & Dashboard Blueprints (v2.0)
 
-### 10.1 Top Chrome & Breadcrumb Bar + Sub-Pane Document Bar
-- **Top Chrome Bar:** Height `40px`, background `--bg-sidebar` (or `--bg-canvas` on full-bleed views), bottom `1px solid var(--border-subtle)`.
-  - Left: optional sidebar collapse/back/forward controls + search trigger (`28×28px` hit targets).
-  - Center/Left-aligned: crisp breadcrumb `Workspace / Section` (`13px`, parent `--text-tertiary`, `/` muted, active leaf `--text-primary` `font-weight: 500`).
-  - Right: utility icons (`28×28px` buttons, `6px` radius, `--bg-hover` on hover, `--text-secondary` resting).
-- **Sub-Pane Document / Action Bar (reports, statements, detail drawers):** Height `44px`, bottom `1px solid var(--border-subtle)`, left truncated document path or ID (`12.5px`, `tabular-nums`), right compact outline action buttons (`height: 28px`, `padding: 0 10px`, `border-radius: 6px`, `1px solid var(--border-default)`, `12.5px 500`, e.g., `Export CSV`, `View source`, `Show changes`).
+### 10.1 Sticky Top Utility Navbar (`56px`) + Optional Sub-Pane Action Bar
+- **Top Utility Navbar (`TopNavbar`):** `height: 56px` (`--topbar-height`), sticky top (`--z-chrome`), full width above sidebar and canvas, background `--bg-surface-1` (dark: `--bg-sidebar`), bottom `1px solid var(--border-subtle)`.
+  - **Left cluster:** Sidebar toggle button (`Menu`/`PanelLeft`, `32×32px` hit target, `rounded-lg`) + circular obsidian-gold **V-mark emblem** (`32×32px` or `36×36px` `rounded-full` containing isolated transparent V-mark, zero `PERSPECT'VE` tagline raster, subtle gold hairline ring).
+  - **Right cluster (`gap: 8px`):**
+    1. **Wallet balance pill:** Recessed pill (`height: 34px`, `rounded-lg`/`rounded-full`, `bg-surface-2`, `1px solid var(--border-default)`, `Wallet` `15px` icon + `tabular-nums` amount + muted currency code `USD`).
+    2. **Theme toggle:** Sun/Moon icon button (`34×34px`, switches `vantora_theme` cookie via Server Action / API + `router.refresh()`, zero inline `<script>`).
+    3. **Network / Status / Locale pill:** Compact hairline pill (`rounded-full`, e.g., globe/region or network indicator `EN`).
+    4. **Help (`?`) icon button** (`HelpCircle`, `34×34px`, explicit `aria-label`).
+    5. **Notifications bell** (`Bell`, `34×34px`, optional subtle gold unread dot).
+    6. **9-dot quick apps grid** (`LayoutGrid`, `34×34px`, popover launcher).
+    7. **Profile avatar menu** (`34×34px` circular avatar triggering dropdown with masked ID, Settings, Security, Logout).
+- **Sub-Pane Document / Action Bar (reports, statements, detail drawers):** Height `44px`, bottom `1px solid var(--border-subtle)`, left truncated document path or ID (`12.5px`, `tabular-nums`), right compact outline action buttons (`height: 28px`, `padding: 0 10px`, `rounded-md`, `1px solid var(--border-default)`, `12.5px 500`).
 
-### 10.2 Primary App Sidebar + Categorized Groups + Bottom Profile Footer
-- **Width:** `240px–260px` (`--sidebar-width: 248px` default), background `--bg-sidebar`, right `1px solid var(--border-subtle)`.
-- **Header Slot:** Cropped transparent Vantora horizontal lockup (zero `PERSPECT'VE` tagline raster) or V-mark + live typography.
-- **Group Eyebrows:** `10–10.5px`, `font-weight: 600`, `uppercase`, `letter-spacing: 0.06em`, `--text-tertiary`, `padding: 16px 12px 6px`.
-- **Nav Rows:** `height: 28–30px`, `padding: 0 10px`, `gap: 8px` icon-to-label, `margin-bottom: 2px` (`gap: 2px` container), `border-radius: 6px`, `13px` (`400` default `--text-secondary`, `500` active `--text-primary` on `--bg-active` with optional subtle `2px`-wide gold left indicator tick or `--text-brand` icon).
-- **Pinned Footer:** Separated by `1px solid var(--border-subtle)`, contains compact utility links (`Support`, `Settings`) plus user profile row: **`30px` circular avatar** (`border-radius: 9999px`), primary display name (`13px 500 --text-primary`, truncated), masked email/member ID (`11.5px --text-tertiary`, zero PII exposure in public views).
+### 10.2 Collapsible Accordion Left Sidebar (`252px` Expanded / `68px` Icon Rail)
+- **Width & Surface:** Expanded **`252px`** (`--sidebar-width`), collapsed **`68px`** icon rail (`--sidebar-collapsed-width`), smooth `150ms–200ms` width transition (`prefers-reduced-motion` respected), background `--bg-sidebar`, right `1px solid var(--border-subtle)`.
+- **Primary Active Pill:** Top item (e.g., `Dashboard`) renders with soft tinted active pill (`rounded-lg`, `--bg-card-selected` + subtle `--border-accent` tint or `--bg-active`, icon & label `--text-brand` / `--text-primary` `font-weight: 600`).
+- **Expandable Accordion Groups (per `reference-client-sidebar-expanded.png`):**
+  - Parent row: `height: 38–40px`, `padding: 0 12px`, `rounded-lg`, `16px` Lucide icon + `13px 500` label + trailing `14px` `ChevronDown` (rotates `180°` when expanded). Expanded parent row adopts soft subtle surface fill (`--bg-surface-2` / `--bg-hover`).
+  - Child list container: Left indented with a continuous **vertical `1px solid var(--border-default)` hairline guide line** running along the child stack.
+  - Child sub-item rows: `height: 34–36px`, leading **`14px` hollow circle (`○`)** outline indicator (`1.5px` stroke, `--text-tertiary` resting; `--brand-interactive` stroke + subtle inner dot when active) + `13px` label (`--text-secondary` resting, `--text-primary font-medium` active).
+  - Domain groups (Vantora naming only — zero Flexy text): e.g., `Portfolio & Accounts`, `Payments & Wallet`, `Network & Earnings`, `Benefits & Ranks`, `Support Hub`, `Settings`.
+- **Logout Row:** Standard row (`LogOut` icon + `Logout`) pinned cleanly below nav groups.
+- **Pinned Bottom Referral Promo Card:** Recessed `rounded-xl` (`12px`) card (`--bg-surface-2`, `1px solid var(--border-default)`, `padding: 12px`), leading rounded icon tile (`Users`, `--bg-card-selected`, `--text-brand`) + concise 2-line referral CTA (`Refer members, earn commission`). Hidden cleanly to icon tooltip when collapsed to `68px`.
+- **Bottom Collapse Strip:** Hairline top divider (`1px solid var(--border-subtle)`), full-width toggle button (`height: 40px`) displaying `ChevronsLeft` (`«`) / `ChevronsRight` (`»`) with explicit `aria-label="Collapse sidebar"` / `"Expand sidebar"`.
+- **Collapsed `68px` Rail Mode:** Icons centered (`40×40px` hit targets), tooltips on hover/focus, accordion groups open compact flyout popovers (`--elevation-popover`).
 
 ### 10.3 Master-Detail / Settings 2-Column Workspace Layout
 - **Left Sub-Nav Rail:** Fixed `224px` (`--settings-nav-width`), top `32px` search input (`margin: 12px`), categorized `28–30px` items (`border-radius: 6px`, active `--bg-active`).
@@ -897,17 +927,17 @@ Maintain nested visual harmony: **`innerRadius ≈ max(0, outerRadius - padding)
    - Popover: `max-width: 260px`, `padding: 8px 10px`, `border-radius: 6px`, `background: var(--bg-surface-elevated)`, `box-shadow: var(--elevation-popover)`, `12px --text-secondary`.
    - Must trigger on **hover, focus, and click/tap** so mobile users never lose critical context.
 
-### 10.9 Editorial / Report & Horizontal-Only Hairline Data Table
-- **Editorial Header:** `H1` `24px 600 -0.025em`, metadata line (`12px --text-tertiary tabular-nums`, e.g., `21 December 2026 · UTC · Audit Batch #4821`), concise `13px / 1.55 --text-secondary` lead prose (`max-width: 72ch`).
-- **Data Table — Strict Horizontal-Only Restraint:**
-  - **ZERO vertical borders** (`border-left: 0; border-right: 0`).
-  - **ZERO zebra striping** (all rows share the underlying surface, with subtle `var(--bg-hover)` only on row hover).
-  - **Header Row:** `12px`, `font-weight: 600`, **sentence case** (e.g., `Component`, `Member ID`, `Net amount`, `Status`), `--text-primary`, bottom `1px solid var(--border-default)`.
-  - **Body Cells:** `padding: 12px 16px 12px 0` (last column `padding-right: 0`), `vertical-align: top` on multi-line audit tables or `middle` on compact numeric ledgers, bottom `1px solid var(--border-subtle)`.
-  - **Metric Emphasis:** Lead inline key metrics with **`font-weight: 600 --text-primary tabular-nums`** inside clean sentences or right-aligned numeric columns (e.g., **`$12,480.00`** net settled) instead of wrapping every cell in loud colored pills.
-  - **Status Chips (sparingly, max 1 per row):** Hairline tint chip (`height: 22px`, `padding: 0 8px`, `border-radius: 6px`, `11.5px 500`, e.g., `--status-success-bg` + `--status-success-border` + `--status-success-text` + optional `6px` dot).
-  - **Numeric Alignment:** Left-align text/IDs; **right-align** every currency, percentage, quantity, and count column with `tabular-nums`.
-  - **Responsive Table Behavior:** On `< 768px`, preserve readable column widths inside an `overflow-x: auto` container with sticky first identifier column, or provide an explicit structured card-list view for high-priority Member tables.
+### 10.9 Rounded Recent Activity & Horizontal-Only Data Tables (v2.0)
+- **Primary Dashboard Table (`RecentActivityTable`):**
+  - Section heading row directly above card: rounded icon tile (`28×28px`, `rounded-lg`, `--bg-surface-2`) + title + count `(N)` (`15px 600 --text-primary`, count `tabular-nums`).
+  - **Outer Table Card:** `rounded-2xl` (`16px`), `overflow: hidden`, `background: var(--bg-surface-1)`, `border: 1px solid var(--border-default)`, light-mode `box-shadow: var(--elevation-card)`.
+  - **Recessed Uppercase Header Bar:** `background: var(--bg-surface-2)`, `padding: 12px 20px`, `11px`, `font-weight: 600`, `uppercase`, `letter-spacing: 0.05em`, `--text-tertiary`, bottom `1px solid var(--border-subtle)`.
+  - **Horizontal-Only Restraint:** **ZERO vertical borders** (`border-left: 0; border-right: 0`), **ZERO zebra striping** (subtle `var(--bg-hover)` on row hover only), internal `1px solid var(--border-subtle)` horizontal dividers between rows.
+  - **Body Cells:** `padding: 16px 20px`, vertical-align `middle`. Pattern: Transaction ID (`JetBrains Mono`, `font-weight: 600 tabular-nums`) + muted UTC timestamp sub-line; directional type indicator (soft circular arrow icon + `Deposit` / `Withdrawal`); method/gateway column (`BANK`, `USDT TRC20`); **right-aligned** amount (`font-weight: 600 tabular-nums`); **right-aligned** rounded status pill (`rounded-full`, `height: 24px`, `padding: 0 10px`, `11px 600`, hairline tint + small check/status icon, **max 1 status pill per row**).
+- **Compact Audit / Editorial Variant:** dense multi-line audit tables may use sentence-case `12px 600` headers and `padding: 12px 16px 12px 0` while keeping zero vertical borders, zero zebra striping, and `tabular-nums`.
+- **Editorial Header:** `H1` `24px 600 -0.025em`, metadata line (`12px --text-tertiary tabular-nums`), concise `13px / 1.55 --text-secondary` lead prose (`max-width: 72ch`).
+- **Numeric Alignment:** Left-align text/IDs; **right-align** every currency, percentage, quantity, and count column with `tabular-nums`.
+- **Responsive Table Behavior:** On `< 768px`, preserve readable column widths inside an `overflow-x: auto` container with sticky first identifier column, or provide an explicit structured card-list view for high-priority Member tables.
 
 ### 10.10 Floating Quick-Command / Search / Action Bar
 - Positioned centered at bottom of workspace shell or invoked via `⌘K` / `Ctrl+K`.
@@ -917,7 +947,7 @@ Maintain nested visual harmony: **`innerRadius ≈ max(0, outerRadius - padding)
 ### 10.11 Responsive Adaptation & Micro-Interactions
 | Breakpoint | Range | Shell & Layout Adaptation |
 |---|---|---|
-| **Desktop** | `>= 1280px` | Persistent primary sidebar (`240–260px`) + optional `224px` settings sub-nav + fluid content (`max-width: 624px` settings / `1440px` dashboards & tables). |
+| **Desktop** | `>= 1280px` | Persistent `56px` utility navbar + `252px` collapsible accordion sidebar (`68px` icon rail collapsed) + optional `224px` settings sub-nav + fluid content (`max-width: 624px` settings / `1440px` dashboards & tables). |
 | **Tablet** | `768px–1279px` | Primary sidebar collapses to icon rail or slide-over drawer (`--z-drawer`, scrim `--bg-scrim`); 2-column selectable cards remain 2-col where container `>= 520px`; tables scroll horizontally inside container. |
 | **Mobile** | `< 768px` | Full-screen slide-over navigation sheet with `44px` minimum tap targets; settings rows stack vertically (`label + description` above control); selectable cards collapse to `1fr`; floating composer docks cleanly above safe-area inset (`env(safe-area-inset-bottom)`). |
 
@@ -925,6 +955,20 @@ Maintain nested visual harmony: **`innerRadius ≈ max(0, outerRadius - padding)
 - **Zero Jump / Bounce:** Never scale, bounce, or translate cards upward on hover. Hover communicates strictly via subtle surface tint and hairline contrast shift.
 - **Focus Ring:** Every interactive element must show `:focus-visible { outline: none; box-shadow: var(--focus-ring); }` (never suppress focus indicators globally without a replacement).
 - **Reduced Motion:** Automatically neutralize animations/transitions under `@media (prefers-reduced-motion: reduce)`.
+
+### 10.12 Client-Approved 8-Band Dashboard Composition Blueprint (v2.0)
+All outer section bands sit inside `max-width: 1440px`, `gap: 16–20px`, using `rounded-2xl` (`16px`) outer cards (`--bg-surface-1`, `1px solid var(--border-default)`, light `--elevation-card`) and `rounded-xl` (`12px`) recessed inner panels (`--bg-surface-2`). **Zero Flexy green or Flexy Markets copy** — render primary CTAs and focal accents strictly in Vantora Champagne Gold (`--brand-gradient` / `--brand-primary` + `--text-on-brand`).
+
+1. **Hero Promo Banner Card (`HeroPromoBanner`):** Left eyebrow capsule + countdown pill (`tabular-nums`), `22–26px 700` display title, concise 2-line subtitle, primary champagne-gold CTA (`rounded-lg`), fine-print disclosure line; right framed obsidian-and-gold graphic/illustration slot (collapses cleanly under copy on `< 768px`).
+2. **5-Item Live Metrics Ticker Strip (`MetricsTickerStrip`):** `grid-cols-5` desktop (horizontal scroll strip on tablet/mobile), `rounded-xl` (`12px`) compact cards showing icon/pair badge, symbol/metric code + category sublabel, right-aligned live `tabular-nums` value, signed delta pill (`+` `--status-success-*` / `−` `--status-danger-*` with arrow icon), and compact secondary metadata row underneath.
+3. **Dual Account & Quick-Start Container (`AccountOverviewCard`):** Outer `rounded-2xl` (`16px`) card with header bar (icon tile, title, badge, subtitle left; visibility eye toggle, outline action pills, primary gold CTA right) framing a 2-column grid of `rounded-xl` (`12px`) recessed inner panels (`--bg-surface-2`): Left = Active Account Summary (member ID `VNT...`/`MFX...`, status pills, tier chip, 4-col `tabular-nums` KPI row, bottom pill actions); Right = Quick-Start / New Account CTA panel with 3 compact feature chips.
+4. **Slim Quick-Access Bar (`QuickAccessBar`):** Single horizontal `rounded-2xl` (`16px`) strip: icon tile + title & 1-line subtitle left; compact pill buttons/links right (statements, guides, portal links, tools).
+5. **7/5 Analytics Split (`lg:grid-cols-12`):**
+   - **Left (`lg:col-span-7`) — `CashflowChartCard`:** `rounded-2xl` (`16px`) card with icon tile, title/subtitle, timeframe segmented control (`1M` `3M` `6M` `1Y`), summary pills (`In`, `Out`, `Net` with `tabular-nums`), and crisp SVG area/line chart (horizontal hairline gridlines only, gold primary series, muted secondary series, accessible tooltip).
+   - **Right (`lg:col-span-5`) — `PortfolioOverviewCard`:** `rounded-2xl` (`16px`) card with icon tile, title, verification status chip (e.g., `Verified`), prominent `Total Liquidity` hero figure (`26–28px 700 tabular-nums`) + currency code, slim horizontal allocation progress bar + `%` labels, 2×2 recessed `rounded-xl` (`12px`) mini-KPI tiles (`--bg-surface-2`), and 3-button bottom action bar (`Deposit` primary gold + `Transfer` outline + `Withdraw` outline).
+6. **Tabbed Activity Widget (`ActivityWidget`):** `rounded-2xl` (`16px`) card featuring header bar (icon tile, title, live status dot pill, subtitle left; filter dropdown + refresh icon button right), 3-column recessed `rounded-xl` (`12px`) KPI summary strip (`tabular-nums`), underline tab bar (`border-b border-border-subtle`, active tab `2px` gold bottom rule + count in `tabular-nums`), and structured list or centered `EmptyState`.
+7. **Full-Width Rounded Recent Activity Table (`RecentActivityTable`):** Blueprint defined in **§10.9** (`rounded-2xl` card, recessed `11px 600 +0.05em uppercase` `--bg-surface-2` header bar, horizontal-only `1px` dividers, zero vertical borders, zero zebra striping, right-aligned `tabular-nums` amount, single rounded status pill per row).
+8. **Institutional Multi-Column Footer Card (`DashboardFooter`):** Full-width `rounded-2xl` (`16px`) card with 4-column desktop grid (Col 1: circular obsidian-gold V-mark + `Vantora Asset Management` wordmark + concise description + official support email; Cols 2–4: `11px 600` uppercase group headers + links), hairline-separated risk/compliance disclosure strip, and bottom utility bar (`© 2026 Vantora Asset Management`, `Secured Connection` semantic dot indicator, `Back to top ↑` button).
 
 ---
 
@@ -963,10 +1007,19 @@ All shared UI primitives live strictly under **`apps/web/src/components/ui/`** (
 |---|---|---|---|
 | `BrandLockup` | §2.5 | Server | CSS-toggled dual-theme horizontal lockup (dark gold / light bronze) + live tagline text |
 | `BrandMark` | §2.4–§2.5 | Server | Isolated centered V-mark monogram (`>= 24px`) with dark/light CSS toggle |
-| `AppShell` | §8.1 | Client/Server | Responsive sidebar + top chrome shell (`desktop` rail, `tablet` drawer, `mobile` sheet) |
-| `TopChromeBar` | §10.1 | Server | `40px` breadcrumb chrome, search trigger, and utility icon slots |
+| `AppShell` | §8.1 | Client/Server | Responsive `56px` utility navbar + `252px`/`68px` accordion sidebar shell |
+| `TopNavbar` | §10.1 | Client | `56px` sticky navbar: toggle, circular V-mark, wallet pill, theme toggle, status/locale, `?`, bell, 9-dot grid, avatar menu |
 | `SubPaneBar` | §10.1 | Server | `44px` document/action sub-bar with `28px` outline actions |
-| `Sidebar` | §10.2 | Client | `248px` primary nav, uppercase eyebrows, `28–30px` rows, `30px` avatar footer |
+| `AccordionSidebar` | §10.2 | Client | `252px`/`68px` collapsible rail, tinted active pill, hairline guide + `14px` hollow circle sub-items, Logout, promo card, `«` strip |
+| `HeroPromoBanner` | §10.12 (1) | Server/Client | `16px` rounded hero banner with countdown pill, gold primary CTA, disclosure, graphic slot |
+| `MetricsTickerStrip` | §10.12 (2) | Client | 5-item live metrics ticker (`12px` rounded cards, `tabular-nums`, signed delta pills) |
+| `AccountOverviewCard` | §10.12 (3) | Client | `16px` outer card framing 2-col `12px` recessed account summary + quick-start panels |
+| `QuickAccessBar` | §10.12 (4) | Server | Slim `16px` horizontal strip with quick-launch pill buttons/links |
+| `CashflowChartCard` | §10.12 (5a) | Client | `7/12` `16px` card with `1M/3M/6M/1Y` segmented control, In/Out/Net pills, crisp SVG chart |
+| `PortfolioOverviewCard` | §10.12 (5b) | Server/Client | `5/12` `16px` card: `Total Liquidity`, split bar, 2×2 `12px` KPI grid, Deposit/Transfer/Withdraw CTAs |
+| `ActivityWidget` | §10.12 (6) | Client | `16px` tabbed activity card with live dot, filter, 3-col KPI strip, underline tabs |
+| `RecentActivityTable` | §10.9 / §10.12 (7) | Client | `16px` rounded table, recessed uppercase `11px 600` header bar, horizontal-only dividers |
+| `DashboardFooter` | §10.12 (8) | Server/Client | `16px` 4-col institutional footer, risk disclosure strip, `Secured Connection`, `Back to top ↑` |
 | `SettingsLayout` | §8.2 / §10.3 | Server | `224px` master-detail sub-nav rail + centered `624px` focused column |
 | `PageHeader` | §10.4 | Server | `H1` (`20–24px`), optional refresh button, single-line subtitle, trailing actions |
 | `SectionHeader` | §10.5 | Server | `13–14px` section heading, `12px` helper caption, optional `--text-brand` inline link |
@@ -1008,12 +1061,14 @@ All shared UI primitives live strictly under **`apps/web/src/components/ui/`** (
 - [ ] Theme uses SSR `vantora_theme` cookie with zero inline `<script>` (strict nonce CSP clean).
 - [ ] `VANTORA_Logo_8K_Original_Unchanged.png` excluded in `.dockerignore`; light-mode bronze variants used on `[data-theme="light"]`.
 - [ ] Zero separate UI workspace package imports or references — all shared primitives live strictly in `apps/web/src/components/ui/` and tokens in `apps/web/src/app/globals.css`.
-- [ ] Zero shouty ALL-CAPS table headers, zero vertical table borders, zero zebra striping.
+- [ ] Zero third-party Flexy green brand fills or Flexy Markets / Ajaraa copy, names, emails, or platform labels anywhere in UI/docs.
+- [ ] `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` wired via `next/font/google` on `<html>`; `--radius-lg` (`8px`), `--radius-xl` (`12px`), and `--radius-2xl` (`16px`) aligned with Tailwind v4.
+- [ ] `56px` sticky utility navbar + `252px`/`68px` collapsible accordion sidebar (vertical hairline guide + `14px` hollow circle sub-items, Logout, promo card, `«` collapse strip) verified expanded and collapsed.
+- [ ] Rounded `RecentActivityTable` uses recessed uppercase `11px 600` (`--bg-surface-2`) header bar, horizontal-only `1px` row dividers, zero vertical borders, zero zebra striping, and max 1 status pill per row.
 - [ ] Every numeric value, percentage, timestamp, and balance carries `tabular-nums`.
-- [ ] Grouped rows use internal `1px` dividers — zero nested card-inside-card box soup.
+- [ ] Max 2 visual container tiers (`16px` outer card → `12px` recessed inner panel or `1px` internal dividers) — zero uncontrolled box soup or heavy drop shadows; dark cards flat, light cards subtle `--elevation-card` only.
 - [ ] Only `lucide-react` outline icons used at standard stroke/size tiers.
 - [ ] 8-state USDT deposit stepper matches canonical DB enum (`created`, `opened`, `tx_submitted`, `confirmed`, `credited`, `expired`, `failed`, `rejected` + `mismatch_detail` banner); deposit slip uploads capped at `5 MB`, popups at `2 MB · 600×450px`, Member-side KYC upload UI disabled.
-- [ ] Dark mode default + `[data-theme="light"]` parity verified side by side.
-- [ ] Keyboard navigation (`Tab`, `Enter`, `Space`, `Esc`, binary tree roving `tabindex`) and `:focus-visible` gold ring verified.
+- [ ] Dark mode default + `[data-theme="light"]` warm alabaster parity verified side by side.
+- [ ] Keyboard navigation (`Tab`, `Enter`, `Space`, `Esc`, accordion toggle, binary tree roving `tabindex`) and `:focus-visible` gold ring verified.
 - [ ] Tested at desktop (`>= 1280px`), tablet (`768–1279px`), and mobile (`< 768px`, incl. 2-col Leg Drilldown cards) with zero horizontal page overflow.
-- [ ] Zero visual cloning of third-party reference applications (Ajaraa or similar).

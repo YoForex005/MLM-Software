@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "danger";
   size?: "sm" | "md";
+  shape?: "default" | "pill";
   loading?: boolean;
 }
 
@@ -20,13 +21,14 @@ const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps["size"]>, string> = {
-  sm: "h-7 px-2.5 text-[12.5px] gap-1.5 max-md:min-h-[44px]",
-  md: "h-8 px-3.5 text-[13px] gap-2 max-md:min-h-[44px]",
+  sm: "h-8 px-3 text-[12.5px] gap-1.5 max-md:min-h-[40px]",
+  md: "h-9 px-4 text-[13px] gap-2 max-md:min-h-[44px]",
 };
 
 export function Button({
   variant = "secondary",
   size = "md",
+  shape = "default",
   loading = false,
   disabled,
   className,
@@ -41,7 +43,8 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-sm leading-none whitespace-nowrap transition-colors",
+        "inline-flex shrink-0 items-center justify-center leading-none whitespace-nowrap transition-colors",
+        shape === "pill" ? "rounded-full" : "rounded-lg",
         "disabled:cursor-not-allowed disabled:opacity-48 disabled:pointer-events-none",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

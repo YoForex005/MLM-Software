@@ -73,7 +73,7 @@ export function InfoTooltip({
         <span
           id={tooltipId}
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-(--z-popover) mb-2 w-max max-w-[260px] -translate-x-1/2 rounded-sm border border-border-default bg-surface-elevated px-2.5 py-2 text-left text-[12px] font-normal leading-[1.45] text-foreground-secondary shadow-popover"
+          className="absolute bottom-full left-1/2 z-(--z-popover) mb-2 w-max max-w-[260px] -translate-x-1/2 rounded-lg border border-border-default bg-surface-elevated px-3 py-2 text-left text-[12px] font-normal leading-[1.45] text-foreground-secondary shadow-popover"
         >
           {content}
         </span>

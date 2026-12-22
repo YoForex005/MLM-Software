@@ -93,3 +93,30 @@ export function BrandMark({ size = 32, className }: BrandMarkProps) {
     </span>
   );
 }
+
+export interface BrandEmblemProps {
+  size?: number;
+  className?: string;
+}
+
+export function BrandEmblem({ size = 36, className }: BrandEmblemProps) {
+  const clamped = Math.max(24, size);
+  const innerSize = Math.round(clamped * 0.72);
+  return (
+    <span
+      className={cn(
+        "bg-emblem border-border-emblem inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border",
+        className
+      )}
+      style={{ width: clamped, height: clamped }}
+    >
+      <img
+        src="/brand/vantora-mark-dark.webp"
+        alt="Vantora"
+        width={innerSize}
+        height={innerSize}
+        className="h-[72%] w-[72%] select-none object-contain"
+      />
+    </span>
+  );
+}

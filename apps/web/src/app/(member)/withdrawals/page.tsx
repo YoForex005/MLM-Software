@@ -294,84 +294,94 @@ export default function WithdrawalsPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <form onSubmit={handleWithdraw} className="space-y-2 lg:col-span-7">
-          <SectionHeader title="Request Withdrawal" />
+      <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-2">
+        <form
+          onSubmit={handleWithdraw}
+          className="flex h-full flex-col gap-2 lg:col-span-7 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-y-2"
+        >
+          <div className="self-end">
+            <SectionHeader title="Request Withdrawal" />
+          </div>
           {loading && !elig ? (
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-full min-h-[16rem] w-full" />
           ) : (
-            <SettingsGroup>
-              <SettingsRow
-                label="Available Withdrawal Balance"
-                right={
-                  <span
-                    className="text-base font-semibold tabular-nums text-brand"
-                    title={formatExact6(elig?.workingWalletBalance ?? '0')}
-                  >
-                    {formatUsd(elig?.workingWalletBalance ?? '0')}
-                  </span>
-                }
-              />
-              <SettingsRow
-                label="Bound USDT BEP20 Wallet"
-                right={
-                  elig?.payoutAddress ? (
-                    <MonospaceField value={elig.payoutAddress} copyable={true} />
-                  ) : (
-                    <Link href="/settings/wallet">
-                      <Button variant="secondary" size="sm">Bind Wallet</Button>
-                    </Link>
-                  )
-                }
-              />
-              {inCooldown && elig?.cooldownUntil ? (
+            <SettingsGroup className="flex h-full flex-col">
+              <div className="flex-1 divide-y divide-border-subtle">
                 <SettingsRow
-                  label="Security Cooldown"
-                  description="Active after recent payout address change."
+                  label="Available Withdrawal Balance"
                   right={
-                    <span className="text-xs font-semibold tabular-nums text-status-warning-text">
-                      Until {formatDateTime(elig.cooldownUntil)}
+                    <span
+                      className="text-base font-semibold tabular-nums text-brand"
+                      title={formatExact6(elig?.workingWalletBalance ?? '0')}
+                    >
+                      {formatUsd(elig?.workingWalletBalance ?? '0')}
                     </span>
                   }
                 />
-              ) : null}
-              <div className="space-y-4 p-4">
-                {error ? (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2 rounded-sm border border-status-danger-border bg-status-danger-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-danger-text"
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{error}</span>
-                  </div>
+                <SettingsRow
+                  label="Bound USDT BEP20 Wallet"
+                  right={
+                    elig?.payoutAddress ? (
+                      <MonospaceField value={elig.payoutAddress} copyable={true} />
+                    ) : (
+                      <Link
+                        href="/settings/wallet"
+                        className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-border-default bg-surface-1 px-3 text-[12.5px] font-medium leading-none text-foreground transition-colors hover:border-border-strong hover:bg-hover max-md:min-h-[40px]"
+                      >
+                        Bind Wallet
+                      </Link>
+                    )
+                  }
+                />
+                {inCooldown && elig?.cooldownUntil ? (
+                  <SettingsRow
+                    label="Security Cooldown"
+                    description="Active after recent payout address change."
+                    right={
+                      <span className="text-xs font-semibold tabular-nums text-status-warning-text">
+                        Until {formatDateTime(elig.cooldownUntil)}
+                      </span>
+                    }
+                  />
                 ) : null}
-                <Input
-                  label="Withdrawal Amount (USD, step $1)"
-                  type="number"
-                  min="10"
-                  step="1"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  disabled={isImpersonating || submitting || inCooldown || !elig?.payoutAddress}
-                  className="tabular-nums"
-                  required
+                <div className="space-y-4 p-4">
+                  {error ? (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-sm border border-status-danger-border bg-status-danger-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-danger-text"
+                    >
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  ) : null}
+                  <Input
+                    label="Withdrawal Amount (USD, step $1)"
+                    type="number"
+                    min="10"
+                    step="1"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    disabled={isImpersonating || submitting || inCooldown || !elig?.payoutAddress}
+                    className="tabular-nums"
+                    required
+                  />
+                </div>
+                <SettingsRow
+                  label={`Charges (${elig?.feePct ?? '0'}%)`}
+                  right={<span className="text-[13px] tabular-nums text-foreground-secondary">{formatMicrosToUsd2(chargesMicros)}</span>}
+                />
+                <SettingsRow
+                  label="Net Paid Amount"
+                  right={
+                    <span
+                      className="text-sm font-semibold tabular-nums text-status-success-text"
+                      title={formatMicrosToExact6(paidMicros)}
+                    >
+                      {formatMicrosToUsd2(paidMicros)}
+                    </span>
+                  }
                 />
               </div>
-              <SettingsRow
-                label={`Charges (${elig?.feePct ?? '0'}%)`}
-                right={<span className="text-[13px] tabular-nums text-foreground-secondary">{formatMicrosToUsd2(chargesMicros)}</span>}
-              />
-              <SettingsRow
-                label="Net Paid Amount"
-                right={
-                  <span
-                    className="text-sm font-semibold tabular-nums text-status-success-text"
-                    title={formatMicrosToExact6(paidMicros)}
-                  >
-                    {formatMicrosToUsd2(paidMicros)}
-                  </span>
-                }
-              />
               <div className="flex justify-end p-4">
                 <Button
                   type="submit"
@@ -388,34 +398,38 @@ export default function WithdrawalsPage() {
         </form>
 
         {/* Embedded 5-Day ROI Compounding Card */}
-        <div className="space-y-2 lg:col-span-5">
-          <SectionHeader
-            title="5-Day ROI Compounding"
-            description="Transfer current month ROI into compounding within 5 days of credit date."
-          />
+        <div className="flex h-full flex-col gap-2 lg:col-span-5 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-y-2">
+          <div className="self-end">
+            <SectionHeader
+              title="5-Day ROI Compounding"
+              description="Transfer current month ROI into compounding within 5 days of credit date."
+            />
+          </div>
           {loading && !elig ? (
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-full min-h-[16rem] w-full" />
           ) : elig?.hasSameMonthWithdrawal ? (
-            <SettingsGroup>
-              <div className="p-4">
-                <div
-                  role="status"
-                  className="flex items-start gap-2 rounded-sm border border-status-warning-border bg-status-warning-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-warning-text"
-                >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  <span>
-                    ROI Compounding is locked for this calendar month because a withdrawal request already exists in the current month.
-                  </span>
+            <SettingsGroup className="flex h-full flex-col">
+              <div className="flex-1 divide-y divide-border-subtle">
+                <div className="p-4">
+                  <div
+                    role="status"
+                    className="flex items-start gap-2 rounded-sm border border-status-warning-border bg-status-warning-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-warning-text"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>
+                      ROI Compounding is locked for this calendar month because a withdrawal request already exists in the current month.
+                    </span>
+                  </div>
                 </div>
+                <SettingsRow
+                  label="Status"
+                  right={<StatusChip status="locked" label="Locked" tone="warning" />}
+                />
+                <SettingsRow
+                  label="Monthly Rule"
+                  description="Withdrawals and 5-day ROI compounding are mutually exclusive within the same calendar month."
+                />
               </div>
-              <SettingsRow
-                label="Status"
-                right={<StatusChip status="locked" label="Locked" tone="warning" />}
-              />
-              <SettingsRow
-                label="Monthly Rule"
-                description="Withdrawals and 5-day ROI compounding are mutually exclusive within the same calendar month."
-              />
               <div className="flex justify-end p-4">
                 <Button type="button" variant="secondary" disabled>
                   <Repeat className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -424,67 +438,69 @@ export default function WithdrawalsPage() {
               </div>
             </SettingsGroup>
           ) : elig && elig.compounding.roiCreditDate ? (
-            <SettingsGroup>
-              <SettingsRow
-                label="Compounding Window"
-                description={`${elig.compounding.windowDaysRemaining} day(s) remaining`}
-                right={
-                  <DonutProgressRing
-                    percent={elig.compounding.windowProgressPct}
-                    tone={elig.compounding.eligible ? 'brand' : 'warning'}
-                    size={32}
-                    showPercent={true}
-                  />
-                }
-              />
-              <SettingsRow
-                label="ROI Credit Date"
-                right={
-                  <span className="text-xs tabular-nums text-foreground-secondary">
-                    {formatDateTime(elig.compounding.roiCreditDate)}
-                  </span>
-                }
-              />
-              <SettingsRow
-                label="Window Ends"
-                right={
-                  <span className="text-xs tabular-nums text-foreground-secondary">
-                    {formatDateTime(elig.compounding.windowEndsAt)}
-                  </span>
-                }
-              />
-              <SettingsRow
-                label="Available ROI"
-                right={
-                  <span
-                    className="text-sm font-semibold tabular-nums text-status-success-text"
-                    title={formatExact6(elig.compounding.availableRoi)}
-                  >
-                    {formatUsd(elig.compounding.availableRoi)}
-                  </span>
-                }
-              />
-              <SettingsRow
-                label="Status"
-                right={
-                  <StatusChip
-                    status={
-                      elig.compounding.alreadyCompounded
-                        ? 'Completed'
-                        : elig.compounding.eligible
-                          ? 'Eligible'
-                          : 'Window Closed'
-                    }
-                    tone={
-                      elig.compounding.alreadyCompounded
-                        ? 'success'
-                        : elig.compounding.eligible
-                          ? 'brand'
-                          : 'neutral'
-                    }
-                  />
-                }
-              />
+            <SettingsGroup className="flex h-full flex-col">
+              <div className="flex-1 divide-y divide-border-subtle">
+                <SettingsRow
+                  label="Compounding Window"
+                  description={`${elig.compounding.windowDaysRemaining} day(s) remaining`}
+                  right={
+                    <DonutProgressRing
+                      percent={elig.compounding.windowProgressPct}
+                      tone={elig.compounding.eligible ? 'brand' : 'warning'}
+                      size={32}
+                      showPercent={true}
+                    />
+                  }
+                />
+                <SettingsRow
+                  label="ROI Credit Date"
+                  right={
+                    <span className="text-xs tabular-nums text-foreground-secondary">
+                      {formatDateTime(elig.compounding.roiCreditDate)}
+                    </span>
+                  }
+                />
+                <SettingsRow
+                  label="Window Ends"
+                  right={
+                    <span className="text-xs tabular-nums text-foreground-secondary">
+                      {formatDateTime(elig.compounding.windowEndsAt)}
+                    </span>
+                  }
+                />
+                <SettingsRow
+                  label="Available ROI"
+                  right={
+                    <span
+                      className="text-sm font-semibold tabular-nums text-status-success-text"
+                      title={formatExact6(elig.compounding.availableRoi)}
+                    >
+                      {formatUsd(elig.compounding.availableRoi)}
+                    </span>
+                  }
+                />
+                <SettingsRow
+                  label="Status"
+                  right={
+                    <StatusChip
+                      status={
+                        elig.compounding.alreadyCompounded
+                          ? 'Completed'
+                          : elig.compounding.eligible
+                            ? 'Eligible'
+                            : 'Window Closed'
+                      }
+                      tone={
+                        elig.compounding.alreadyCompounded
+                          ? 'success'
+                          : elig.compounding.eligible
+                            ? 'brand'
+                            : 'neutral'
+                      }
+                    />
+                  }
+                />
+              </div>
               <div className="flex justify-end p-4">
                 <Button
                   type="button"
@@ -503,26 +519,28 @@ export default function WithdrawalsPage() {
               </div>
             </SettingsGroup>
           ) : (
-            <SettingsGroup>
-              <SettingsRow
-                label="Status"
-                right={<StatusChip status="awaiting_roi" label="Awaiting ROI Credit" tone="neutral" />}
-              />
-              <SettingsRow
-                label="Available ROI"
-                right={
-                  <span
-                    className="text-sm font-semibold tabular-nums text-foreground"
-                    title={formatExact6(elig?.compounding.availableRoi ?? '0')}
-                  >
-                    {formatUsd(elig?.compounding.availableRoi ?? '0')}
-                  </span>
-                }
-              />
-              <SettingsRow
-                label="Eligibility"
-                description="Your 5-day compounding window opens automatically once monthly ROI is credited to your account (provided no withdrawal exists in the same month)."
-              />
+            <SettingsGroup className="flex h-full flex-col">
+              <div className="flex-1 divide-y divide-border-subtle">
+                <SettingsRow
+                  label="Status"
+                  right={<StatusChip status="awaiting_roi" label="Awaiting ROI Credit" tone="neutral" />}
+                />
+                <SettingsRow
+                  label="Available ROI"
+                  right={
+                    <span
+                      className="text-sm font-semibold tabular-nums text-foreground"
+                      title={formatExact6(elig?.compounding.availableRoi ?? '0')}
+                    >
+                      {formatUsd(elig?.compounding.availableRoi ?? '0')}
+                    </span>
+                  }
+                />
+                <SettingsRow
+                  label="Eligibility"
+                  description="Your 5-day compounding window opens automatically once monthly ROI is credited to your account (provided no withdrawal exists in the same month)."
+                />
+              </div>
               <div className="flex justify-end p-4">
                 <Button type="button" variant="secondary" disabled>
                   <Repeat className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

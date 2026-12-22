@@ -29,6 +29,7 @@ export function PillDropdown({
 }: PillDropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const selected = options.find((opt) => opt.value === value) ?? options[0];
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export function PillDropdown({
     function handleKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpen(false);
+        triggerRef.current?.focus();
       }
     }
 
@@ -57,12 +59,13 @@ export function PillDropdown({
   return (
     <div ref={rootRef} className={cn("relative inline-block", className)}>
       <button
+        ref={triggerRef}
         type="button"
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-[30px] items-center gap-1.5 rounded-md border border-border-default bg-surface-2 px-2.5 text-[12.5px] font-medium text-foreground transition-colors hover:border-border-strong hover:bg-hover max-md:min-h-[44px]"
+        className="inline-flex h-8 max-md:min-h-[44px] items-center gap-1.5 rounded-lg border border-border-default bg-surface-1 px-3 text-[12.5px] font-medium text-foreground transition-colors hover:border-border-strong hover:bg-hover"
       >
         {icon ? (
           <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-brand-interactive">
@@ -76,7 +79,10 @@ export function PillDropdown({
           </span>
         ) : null}
         <ChevronDown
-          className="ml-0.5 h-3 w-3 shrink-0 text-foreground-tertiary"
+          className={cn(
+            "ml-0.5 h-3.5 w-3.5 shrink-0 text-foreground-tertiary transition-transform duration-150",
+            open ? "rotate-180" : ""
+          )}
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -86,7 +92,7 @@ export function PillDropdown({
         <ul
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute right-0 z-(--z-popover) mt-1 min-w-[168px] overflow-hidden rounded-md border border-border-default bg-surface-elevated p-1 shadow-popover"
+          className="absolute right-0 z-(--z-popover) mt-1.5 min-w-[168px] overflow-hidden rounded-xl border border-border-default bg-surface-elevated p-1.5 shadow-popover"
         >
           {options.map((opt) => {
             const isSelected = opt.value === value;
@@ -97,9 +103,10 @@ export function PillDropdown({
                   onClick={() => {
                     onChange(opt.value);
                     setOpen(false);
+                    triggerRef.current?.focus();
                   }}
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] transition-colors",
+                    "flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] transition-colors",
                     isSelected
                       ? "bg-active font-medium text-foreground"
                       : "text-foreground-secondary hover:bg-hover hover:text-foreground"

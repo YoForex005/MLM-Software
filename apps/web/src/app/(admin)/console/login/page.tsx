@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
-import { BrandLockup, Button, Input, SettingsGroup, ThemeToggle } from '@/components/ui';
+import { BrandEmblem, BrandLockup, Button, Input, ThemeToggle } from '@/components/ui';
 import { apiFetch } from '@/lib/api-client';
 import { useToast } from '@/lib/toast-context';
 
@@ -20,7 +20,7 @@ export default function AdminConsoleLoginPage() {
     e.preventDefault();
     setError(undefined);
     if (!username.trim() || !password) {
-      setError('Username and password are required.');
+      setError('Operator email and password are required.');
       return;
     }
     if (!/^\d{6}$/.test(totpCode.trim())) {
@@ -54,79 +54,84 @@ export default function AdminConsoleLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12">
-      <div className="absolute right-4 top-4">
-        <ThemeToggle compact />
-      </div>
+    <div className="vantora-auth-backdrop flex min-h-screen flex-col">
+      <header className="sticky top-0 z-(--z-chrome) flex h-14 shrink-0 items-center justify-between border-b border-border-subtle bg-surface-1 px-4 md:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandEmblem size={34} />
+          <span className="truncate text-[14px] font-semibold tracking-tight text-foreground">
+            Vantora Ops Console
+          </span>
+        </div>
+        <ThemeToggle compact borderless />
+      </header>
 
-      <div className="w-full max-w-[400px] space-y-6">
-        <div className="flex flex-col items-center space-y-3 text-center">
-          <BrandLockup variant="auth" showTagline={true} />
-          <div className="inline-flex items-center gap-1.5 rounded-sm border border-border-accent bg-card-selected px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-brand">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 py-10 md:py-12">
+        <div className="mb-7 flex flex-col items-center space-y-3 text-center">
+          <BrandLockup variant="auth" showTagline />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border-accent bg-badge-brand px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand">
             <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            Isolated Ops Console
+            <span>Isolated Ops Console</span>
           </div>
-          <p className="text-xs text-foreground-tertiary">
+          <p className="max-w-[380px] text-[12.5px] leading-[1.5] text-foreground-tertiary">
             Restricted operator gateway. Mandatory TOTP 2FA and IP allowlist enforced.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <SettingsGroup>
-            <div className="space-y-4 p-5">
-              {error ? (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-sm border border-status-danger-border bg-status-danger-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-danger-text"
-                >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{error}</span>
-                </div>
-              ) : null}
-              <Input
-                label="Operator Email"
-                name="username"
-                autoComplete="username"
-                placeholder="superadmin@vantora.local"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                disabled={loading}
-                required
-              />
-              <Input
-                label="Password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
-                required
-              />
-              <Input
-                label="6-Digit TOTP Code"
-                name="totpCode"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                placeholder="000000"
-                value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className="font-mono tabular-nums tracking-[0.2em]"
-                disabled={loading}
-                required
-              />
-              <Button type="submit" variant="primary" loading={loading} className="w-full">
-                Sign In to Console
-              </Button>
-            </div>
-          </SettingsGroup>
-        </form>
+        <div className="w-full max-w-[440px] rounded-2xl border border-border-default bg-surface-1 p-7 shadow-card">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error ? (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-lg border border-status-danger-border bg-status-danger-bg px-3.5 py-2.5 text-[12.5px] leading-[1.45] text-status-danger-text"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <span>{error}</span>
+              </div>
+            ) : null}
 
-        <p className="text-center text-[11px] text-foreground-tertiary">
+            <Input
+              label="Operator Email"
+              name="username"
+              autoComplete="username"
+              placeholder="admin@vantora-asset.com"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              disabled={loading}
+              required
+            />
+            <Input
+              label="Password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
+              required
+            />
+            <Input
+              label="6-Digit TOTP Code"
+              name="totpCode"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="000000"
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className="font-mono tabular-nums tracking-[0.2em]"
+              disabled={loading}
+              required
+            />
+            <Button type="submit" variant="primary" loading={loading} className="mt-1 w-full">
+              Sign In to Console
+            </Button>
+          </form>
+        </div>
+
+        <p className="mt-6 max-w-[420px] text-center text-[11.5px] leading-[1.45] text-foreground-tertiary">
           All operator sessions, approvals, and impersonation handoffs are immutably audited.
         </p>
-      </div>
+      </main>
     </div>
   );
 }

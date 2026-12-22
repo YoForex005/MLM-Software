@@ -154,18 +154,19 @@ function LegacySetupForm() {
 
   if (completed) {
     return (
-      <div className="flex flex-col gap-5">
+      <div className="space-y-5">
         <div className="flex items-start gap-3">
-          <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-status-success-text"
-            strokeWidth={1.75}
+          <span
             aria-hidden="true"
-          />
-          <div>
-            <h1 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-foreground">
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-status-success-border bg-status-success-bg text-status-success-text"
+          >
+            <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+          </span>
+          <div className="min-w-0">
+            <h1 className="text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-foreground">
               Password activated
             </h1>
-            <p className="mt-1 text-[12.5px] leading-[1.5] text-foreground-tertiary">
+            <p className="mt-1.5 text-[13px] leading-[1.5] text-foreground-tertiary">
               Your migrated account is now ready. After signing in, open
               Settings &amp; Security to bind your USDT BEP20 payout address and
               set a fresh Transaction Password via Email OTP.
@@ -175,7 +176,7 @@ function LegacySetupForm() {
 
         <Link
           href={`/signin?code=${encodeURIComponent(memberCode.trim().toUpperCase())}`}
-          className="bg-brand-gradient inline-flex h-9 w-full items-center justify-center rounded-sm text-[13px] font-semibold text-on-brand transition-opacity max-md:min-h-[44px]"
+          className="bg-brand-gradient inline-flex h-10 w-full items-center justify-center rounded-lg text-[13px] font-semibold text-on-brand transition-opacity hover:opacity-95 max-md:min-h-[44px]"
         >
           Sign in to portal
         </Link>
@@ -184,12 +185,12 @@ function LegacySetupForm() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-foreground">
+        <h1 className="text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-foreground">
           Legacy account setup
         </h1>
-        <p className="mt-1 text-[12.5px] leading-[1.45] text-foreground-tertiary">
+        <p className="mt-1.5 text-[13px] leading-[1.5] text-foreground-tertiary">
           One-time activation for migrated MFX accounts. Choose Email OTP or an
           admin-issued 24-hour Activation Code.
         </p>
@@ -209,7 +210,7 @@ function LegacySetupForm() {
       {error ? (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-sm border border-status-danger-border bg-status-danger-bg px-3 py-2.5 text-[12.5px] leading-[1.45] text-status-danger-text"
+          className="flex items-start gap-2.5 rounded-xl border border-status-danger-border bg-status-danger-bg px-3.5 py-3 text-[12.5px] leading-[1.45] text-status-danger-text"
         >
           <AlertCircle
             className="mt-0.5 h-4 w-4 shrink-0"
@@ -222,7 +223,7 @@ function LegacySetupForm() {
 
       {mode === "otp" ? (
         !otpRequested ? (
-          <form onSubmit={handleRequestOtp} className="flex flex-col gap-4" noValidate>
+          <form onSubmit={handleRequestOtp} className="space-y-4" noValidate>
             <Input
               label="Migrated Member ID"
               name="memberCode"
@@ -238,16 +239,16 @@ function LegacySetupForm() {
               type="submit"
               variant="primary"
               loading={submitting}
-              className="mt-1 h-9 w-full"
+              className="mt-1 h-10 w-full"
             >
               Request verification code
             </Button>
           </form>
         ) : (
-          <form onSubmit={handleVerifyOtp} className="flex flex-col gap-4" noValidate>
+          <form onSubmit={handleVerifyOtp} className="space-y-4" noValidate>
             <div
               role="status"
-              className="flex items-start gap-2 rounded-sm border border-status-info-border bg-status-info-bg px-3 py-2.5 text-[12px] leading-[1.45] text-status-info-text"
+              className="flex items-start gap-2.5 rounded-xl border border-status-info-border bg-status-info-bg px-3.5 py-3 text-[12px] leading-[1.5] text-status-info-text"
             >
               <Info
                 className="mt-0.5 h-4 w-4 shrink-0"
@@ -306,7 +307,7 @@ function LegacySetupForm() {
               type="submit"
               variant="primary"
               loading={submitting}
-              className="mt-1 h-9 w-full"
+              className="mt-1 h-10 w-full"
             >
               Verify &amp; set password
             </Button>
@@ -317,14 +318,14 @@ function LegacySetupForm() {
                 setOtpRequested(false);
                 setError(null);
               }}
-              className="text-center text-[12px] text-foreground-tertiary hover:text-foreground"
+              className="inline-flex w-full items-center justify-center rounded-lg py-1.5 text-[12.5px] font-medium text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground max-md:min-h-[40px]"
             >
               Request another code
             </button>
           </form>
         )
       ) : (
-        <form onSubmit={handleActivationCode} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleActivationCode} className="space-y-4" noValidate>
           <Input
             label="Migrated Member ID"
             name="memberCode"
@@ -373,7 +374,7 @@ function LegacySetupForm() {
             type="submit"
             variant="primary"
             loading={submitting}
-            className="mt-1 h-9 w-full"
+            className="mt-1 h-10 w-full"
           >
             Activate account
           </Button>
@@ -384,7 +385,7 @@ function LegacySetupForm() {
         <span>Already activated?</span>
         <Link
           href="/signin"
-          className="font-medium text-brand underline-offset-2 hover:underline"
+          className="font-semibold text-brand underline-offset-2 transition-colors hover:underline"
         >
           Back to sign in
         </Link>
@@ -397,12 +398,12 @@ export default function LegacySetupPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-6 w-40" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-8 w-52" />
-          <Skeleton className="h-9 w-full" />
-          <Skeleton className="h-9 w-full" />
+        <div className="space-y-4">
+          <Skeleton className="h-6 w-40 rounded-md" />
+          <Skeleton className="h-4 w-full rounded-md" />
+          <Skeleton className="h-8 w-52 rounded-lg" />
+          <Skeleton className="h-[38px] w-full rounded-lg" />
+          <Skeleton className="h-10 w-full rounded-lg" />
         </div>
       }
     >

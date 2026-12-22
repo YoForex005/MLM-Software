@@ -6,6 +6,11 @@ const apiInternalUrl = (
   "http://127.0.0.1:4000"
 ).replace(/\/$/, "");
 
+const scriptSrc =
+  process.env.NODE_ENV === "production"
+    ? "script-src 'self' 'unsafe-inline'"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
+
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
@@ -34,6 +39,10 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
           { key: "Accept-CH", value: "Sec-CH-Prefers-Color-Scheme" },
+          {
+            key: "Content-Security-Policy",
+            value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`,
+          },
         ],
       },
     ];

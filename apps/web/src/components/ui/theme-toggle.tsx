@@ -7,10 +7,15 @@ import { cn } from "@/lib/cn";
 
 export interface ThemeToggleProps {
   compact?: boolean;
+  borderless?: boolean;
   className?: string;
 }
 
-export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
+export function ThemeToggle({
+  compact = false,
+  borderless = false,
+  className,
+}: ThemeToggleProps) {
   const router = useRouter();
   const [updating, setUpdating] = useState(false);
 
@@ -60,20 +65,30 @@ export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
       disabled={updating}
       aria-label="Toggle color theme"
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-sm border border-border-default bg-surface-1 text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground",
-        compact
-          ? "h-7 w-7 justify-center max-md:h-11 max-md:w-11"
-          : "h-8 w-full justify-between gap-2 px-2.5 text-[12.5px] font-medium max-md:min-h-[44px]",
+        "inline-flex items-center whitespace-nowrap rounded-lg border transition-colors",
+        compact && borderless
+          ? "h-9 w-9 justify-center border-transparent bg-transparent text-foreground-secondary hover:bg-hover hover:text-foreground max-md:h-11 max-md:w-11"
+          : compact
+            ? "h-8 w-8 justify-center border-border-default bg-surface-1 text-foreground-secondary hover:border-border-strong hover:bg-hover hover:text-foreground max-md:h-11 max-md:w-11"
+            : "h-9 w-full justify-between gap-2 border-border-default bg-surface-1 px-3 text-[12.5px] font-medium text-foreground-secondary hover:border-border-strong hover:bg-hover hover:text-foreground max-md:min-h-[44px]",
         className
       )}
     >
       {compact ? (
         <>
           <span className="theme-only-dark shrink-0 items-center justify-center">
-            <Sun className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <Sun
+              className={cn("shrink-0", borderless ? "h-4 w-4" : "h-3.5 w-3.5")}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
           </span>
           <span className="theme-only-light shrink-0 items-center justify-center">
-            <Moon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <Moon
+              className={cn("shrink-0", borderless ? "h-4 w-4" : "h-3.5 w-3.5")}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
           </span>
         </>
       ) : (

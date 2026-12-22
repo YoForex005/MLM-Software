@@ -268,7 +268,7 @@ export function BinaryTreeView({
                 manualZoomRef.current = true;
                 setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))));
               }}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border-default bg-surface-1 text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-surface-1 text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
             >
               <ZoomOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -282,7 +282,7 @@ export function BinaryTreeView({
                 manualZoomRef.current = true;
                 setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))));
               }}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border-default bg-surface-1 text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-surface-1 text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
             >
               <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -293,7 +293,7 @@ export function BinaryTreeView({
                 manualZoomRef.current = false;
                 applyFitZoom();
               }}
-              className="inline-flex h-7 items-center justify-center rounded-sm border border-border-default bg-surface-1 px-2 text-[11.5px] font-medium text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
+              className="inline-flex h-8 items-center justify-center rounded-lg border border-border-default bg-surface-1 px-2.5 text-[11.5px] font-medium text-foreground-secondary transition-colors hover:border-border-strong hover:bg-hover hover:text-foreground"
             >
               Fit
             </button>
@@ -317,7 +317,7 @@ export function BinaryTreeView({
       </div>
 
       {loading ? (
-        <div className="rounded-md border border-border-default bg-surface-1 p-6">
+        <div className="rounded-2xl border border-border-default bg-surface-1 p-6 shadow-card">
           <div className="flex flex-col items-center gap-6">
             <Skeleton className="h-[76px] w-[164px]" />
             <div className="flex gap-8">
@@ -337,7 +337,7 @@ export function BinaryTreeView({
           {/* Desktop / Tablet flat-hairline SVG tree */}
           <div
             ref={scrollContainerRef}
-            className="hidden overflow-auto rounded-md border border-border-default bg-surface-1 p-4 md:block"
+            className="hidden overflow-auto rounded-2xl border border-border-default bg-surface-1 p-5 shadow-card md:block"
           >
             <div
               className="mx-auto transition-none"
@@ -420,8 +420,8 @@ export function BinaryTreeView({
                           y={0}
                           width={NODE_WIDTH}
                           height={NODE_HEIGHT}
-                          rx={8}
-                          ry={8}
+                          rx={10}
+                          ry={10}
                           fill={
                             isRoot || isFocused
                               ? "var(--bg-card-selected)"
@@ -491,7 +491,7 @@ export function BinaryTreeView({
           {/* Mobile 2-column Leg Drilldown cards */}
           {mobileNode ? (
             <div className="flex flex-col gap-3 md:hidden">
-              <div className="rounded-md border border-border-accent-strong bg-card-selected p-4">
+              <div className="rounded-xl border border-border-accent-strong bg-card-selected p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="tabular-nums font-mono text-[12.5px] font-semibold text-foreground">
                     {mobileNode.userCode}
@@ -532,7 +532,7 @@ export function BinaryTreeView({
                         setMobileFocusCode(child.userCode);
                         onSelectNode(child.userCode);
                       }}
-                      className="flex min-h-[112px] flex-col items-start justify-between rounded-md border border-border-default bg-surface-1 p-3 text-left transition-colors hover:border-border-strong hover:bg-hover"
+                      className="flex min-h-[112px] flex-col items-start justify-between rounded-xl border border-border-default bg-surface-1 p-3 text-left transition-colors hover:border-border-strong hover:bg-hover"
                     >
                       <div className="flex w-full items-center justify-between">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-brand">
@@ -559,7 +559,7 @@ export function BinaryTreeView({
                   ) : (
                     <div
                       key={leg}
-                      className="flex min-h-[112px] flex-col items-center justify-center rounded-md border border-dashed border-border-default bg-input p-3 text-center"
+                      className="flex min-h-[112px] flex-col items-center justify-center rounded-xl border border-dashed border-border-default bg-input p-3 text-center"
                     >
                       <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-foreground-tertiary">
                         {leg} leg

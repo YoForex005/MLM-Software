@@ -31,11 +31,11 @@ export function ModeCard({
         if (!disabled) onSelect();
       }}
       className={cn(
-        "relative flex min-h-[112px] w-full flex-col items-start overflow-hidden rounded-md border p-4 text-left transition-colors",
+        "relative flex min-h-[112px] w-full flex-col items-start overflow-hidden rounded-xl border p-4 text-left transition-colors",
         "disabled:cursor-not-allowed disabled:opacity-48 disabled:pointer-events-none",
         selected
           ? "border-border-accent-strong bg-card-selected shadow-card-active"
-          : "border-border-default bg-surface-1 hover:border-border-strong hover:bg-hover",
+          : "border-border-default bg-surface-1 shadow-card hover:border-border-strong hover:bg-hover",
         className
       )}
     >

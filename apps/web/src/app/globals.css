@@ -2,7 +2,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   Vantora Asset Management — Design Tokens v1.2
+   Vantora Asset Management — Design Tokens v2.0 (Institutional Fintech)
    Dark-First Default (:root & [data-theme="dark"]) + Light Mode Parity
    ========================================================================== */
 
@@ -100,12 +100,26 @@
   --ring-danger: var(--status-danger-ring);
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-accent-strong);
 
-  /* 8. Elevation (flat cards; shadows strictly for floating layers) */
+  /* 8. Elevation (dark flat cards; shadows strictly for floating layers) */
   --elevation-none: none;
+  --elevation-card: none;
   --elevation-popover: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px var(--border-default);
   --elevation-modal: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--border-default);
   --elevation-elevated: var(--elevation-popover);
   --elevation-card-active: inset 0 1px 0 rgba(239, 211, 166, 0.14);
+
+  /* 8b. Institutional Shell, Emblem & Chart Tokens (v2.0) */
+  --bg-nav-active: rgba(184, 147, 96, 0.14);
+  --bg-nav-open: rgba(255, 255, 255, 0.045);
+  --text-nav-active: #efd3a6;
+  --bg-badge-brand: rgba(184, 147, 96, 0.14);
+  --bg-emblem: #0d0c0a;
+  --border-emblem: rgba(207, 168, 110, 0.38);
+  --chart-line-in: #cfa86e;
+  --chart-area-top: rgba(207, 168, 110, 0.24);
+  --chart-area-bottom: rgba(207, 168, 110, 0);
+  --chart-line-out: #8fb7dc;
+  --chart-grid: rgba(255, 255, 255, 0.07);
 
   /* 9. Spacing (strict 4px base grid) */
   --space-0-5: 2px;
@@ -121,18 +135,20 @@
   --space-10: 40px;
   --space-20: 80px;
 
-  /* 10. Radii (nested step-down) */
+  /* 10. Radii (Tailwind v4 aligned nested step-down) */
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-full: 9999px;
 
   /* 11. Layout Dimensions */
-  --topbar-height: 40px;
+  --topbar-height: 56px;
   --subbar-height: 44px;
-  --sidebar-width: 248px;
+  --sidebar-width: 252px;
+  --sidebar-collapsed-width: 68px;
   --settings-nav-width: 224px;
   --settings-content-max: 624px;
   --dashboard-content-max: 1440px;
@@ -159,21 +175,21 @@
   color-scheme: light;
 
   /* Neutral Warm Alabaster Surfaces */
-  --bg-canvas: #f7f5f0;
-  --bg-sidebar: #f1eee7;
+  --bg-canvas: #f6f5f1;
+  --bg-sidebar: #ffffff;
   --bg-surface-1: #ffffff;
-  --bg-surface-2: #f9f8f5;
+  --bg-surface-2: #f4f2ec;
   --bg-surface-elevated: #ffffff;
-  --bg-input: #f4f1ea;
-  --bg-hover: #eae6dd;
-  --bg-active: #ebe5d8;
-  --bg-card-selected: #f6efe2;
+  --bg-input: #f7f5f0;
+  --bg-hover: #f2efe8;
+  --bg-active: #ece6da;
+  --bg-card-selected: #f8f2e6;
   --bg-scrim: rgba(20, 18, 16, 0.36);
 
   /* Crisp Warm Hairlines */
-  --border-subtle: rgba(20, 18, 16, 0.07);
-  --border-default: rgba(20, 18, 16, 0.12);
-  --border-strong: rgba(20, 18, 16, 0.22);
+  --border-subtle: rgba(20, 18, 16, 0.075);
+  --border-default: rgba(20, 18, 16, 0.11);
+  --border-strong: rgba(20, 18, 16, 0.18);
   --border-accent: rgba(137, 100, 38, 0.34);
   --border-accent-strong: rgba(137, 100, 38, 0.85);
 
@@ -236,10 +252,24 @@
 
   /* Soft Light Elevation */
   --elevation-none: none;
+  --elevation-card: 0 1px 2px rgba(20, 18, 16, 0.04), 0 4px 12px rgba(20, 18, 16, 0.025);
   --elevation-popover: 0 12px 28px rgba(20, 18, 16, 0.12), 0 0 0 1px var(--border-default);
   --elevation-modal: 0 24px 56px rgba(20, 18, 16, 0.18), 0 0 0 1px var(--border-default);
   --elevation-elevated: var(--elevation-popover);
   --elevation-card-active: inset 0 1px 0 rgba(137, 100, 38, 0.14);
+
+  /* Institutional Shell, Emblem & Chart Tokens (v2.0) */
+  --bg-nav-active: #f3ecdf;
+  --bg-nav-open: #f3f1eb;
+  --text-nav-active: #6f4f19;
+  --bg-badge-brand: #f5eee0;
+  --bg-emblem: #12100e;
+  --border-emblem: rgba(137, 100, 38, 0.30);
+  --chart-line-in: #896426;
+  --chart-area-top: rgba(137, 100, 38, 0.16);
+  --chart-area-bottom: rgba(137, 100, 38, 0);
+  --chart-line-out: #2a5885;
+  --chart-grid: rgba(20, 18, 16, 0.07);
 }
 
 /* ==========================================================================
@@ -257,6 +287,12 @@
   --color-active: var(--bg-active);
   --color-card-selected: var(--bg-card-selected);
   --color-scrim: var(--bg-scrim);
+  --color-nav-active: var(--bg-nav-active);
+  --color-nav-open: var(--bg-nav-open);
+  --color-nav-active-text: var(--text-nav-active);
+  --color-badge-brand: var(--bg-badge-brand);
+  --color-emblem: var(--bg-emblem);
+  --color-border-emblem: var(--border-emblem);
 
   /* Hairline Borders */
   --color-border-subtle: var(--border-subtle);
@@ -327,19 +363,21 @@
   --color-ring-danger: var(--ring-danger);
 
   /* Typography */
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), var(--font-inter), "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 
   /* Radii */
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-full: 9999px;
 
   /* Elevation (distinct --elevation-* sources eliminate self-referencing --shadow-*) */
   --shadow-none: none;
+  --shadow-card: var(--elevation-card);
   --shadow-popover: var(--elevation-popover);
   --shadow-modal: var(--elevation-modal);
   --shadow-elevated: var(--elevation-elevated);
@@ -439,6 +477,72 @@ select::-ms-expand {
     rgba(137, 100, 38, 0.06) 0%,
     transparent 70%
   );
+}
+
+/* Institutional hero promo surface (champagne-gold radial + architectural hairlines) */
+.vantora-hero-surface {
+  background-color: var(--bg-surface-1);
+  background-image:
+    radial-gradient(
+      ellipse 48% 120% at 88% 50%,
+      rgba(207, 168, 110, 0.12) 0%,
+      rgba(184, 147, 96, 0.04) 48%,
+      rgba(16, 16, 18, 0) 76%
+    ),
+    linear-gradient(90deg, var(--bg-surface-1) 40%, rgba(16, 16, 18, 0) 74%),
+    repeating-linear-gradient(
+      -55deg,
+      rgba(239, 211, 166, 0) 0px,
+      rgba(239, 211, 166, 0) 27px,
+      rgba(239, 211, 166, 0.032) 27px,
+      rgba(239, 211, 166, 0.032) 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 39px,
+      rgba(255, 255, 255, 0.03) 39px,
+      rgba(255, 255, 255, 0.03) 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 39px,
+      rgba(255, 255, 255, 0.03) 39px,
+      rgba(255, 255, 255, 0.03) 40px
+    );
+}
+[data-theme="light"] .vantora-hero-surface {
+  background-color: var(--bg-surface-1);
+  background-image:
+    radial-gradient(
+      ellipse 48% 120% at 88% 50%,
+      rgba(184, 147, 96, 0.14) 0%,
+      rgba(137, 100, 38, 0.05) 48%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    linear-gradient(90deg, var(--bg-surface-1) 40%, rgba(255, 255, 255, 0) 74%),
+    repeating-linear-gradient(
+      -55deg,
+      rgba(137, 100, 38, 0) 0px,
+      rgba(137, 100, 38, 0) 27px,
+      rgba(137, 100, 38, 0.035) 27px,
+      rgba(137, 100, 38, 0.035) 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(20, 18, 16, 0) 0px,
+      rgba(20, 18, 16, 0) 39px,
+      rgba(20, 18, 16, 0.032) 39px,
+      rgba(20, 18, 16, 0.032) 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 18, 16, 0) 0px,
+      rgba(20, 18, 16, 0) 39px,
+      rgba(20, 18, 16, 0.032) 39px,
+      rgba(20, 18, 16, 0.032) 40px
+    );
 }
 
 /* Global numeric precision */

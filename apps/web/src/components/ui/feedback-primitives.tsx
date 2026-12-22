@@ -14,6 +14,7 @@ export interface EmptyStateProps {
   title: string;
   description?: string;
   action?: React.ReactNode;
+  borderless?: boolean;
   className?: string;
 }
 
@@ -22,26 +23,30 @@ export function EmptyState({
   title,
   description,
   action,
+  borderless = false,
   className,
 }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-md border border-border-default bg-surface-1 px-6 py-10 text-center",
+        "flex flex-col items-center justify-center px-6 py-12 text-center",
+        borderless
+          ? ""
+          : "rounded-2xl border border-border-default bg-surface-1 shadow-card",
         className
       )}
     >
       {icon ? (
         <span
-          className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-subtle bg-surface-2 text-foreground-tertiary"
+          className="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-surface-2 text-foreground-tertiary"
           aria-hidden="true"
         >
           {icon}
         </span>
       ) : null}
-      <p className="text-[13px] font-semibold text-foreground">{title}</p>
+      <p className="text-[14px] font-semibold text-foreground">{title}</p>
       {description ? (
-        <p className="mt-1 max-w-[44ch] text-[12px] leading-[1.45] text-foreground-tertiary">
+        <p className="mx-auto mt-1 max-w-[44ch] text-[12.5px] leading-[1.45] text-foreground-tertiary">
           {description}
         </p>
       ) : null}

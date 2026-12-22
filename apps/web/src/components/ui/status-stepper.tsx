@@ -70,7 +70,7 @@ export function StatusStepper({
     : null;
 
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
+    <div className={cn("flex flex-col gap-3.5", className)}>
       <ol
         aria-label="Deposit status progression"
         className="flex flex-col gap-3 md:flex-row md:items-center md:gap-0"
@@ -142,7 +142,7 @@ export function StatusStepper({
         <div
           role="status"
           className={cn(
-            "flex items-start gap-2.5 rounded-sm border px-3 py-2.5 text-[12.5px]",
+            "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-[12.5px] leading-[1.45]",
             exceptionInfo.tone === "warning"
               ? "border-status-warning-border bg-status-warning-bg text-status-warning-text"
               : "border-status-danger-border bg-status-danger-bg text-status-danger-text"
@@ -173,7 +173,7 @@ export function StatusStepper({
       {mismatchDetail ? (
         <div
           role="alert"
-          className="flex flex-col gap-1.5 rounded-sm border border-status-warning-border bg-status-warning-bg px-3 py-2.5 text-[12px] text-status-warning-text"
+          className="flex flex-col gap-2 rounded-xl border border-status-warning-border bg-status-warning-bg px-4 py-3 text-[12px] text-status-warning-text"
         >
           <div className="flex items-start gap-2">
             <AlertTriangle

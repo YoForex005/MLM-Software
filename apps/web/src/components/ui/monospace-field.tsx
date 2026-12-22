@@ -42,7 +42,7 @@ export function MonospaceField({
           {label}
         </span>
       ) : null}
-      <div className="inline-flex min-w-0 items-center gap-2 rounded-sm border border-border-default bg-input px-2.5 py-1.5">
+      <div className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-border-default bg-input px-3 py-2">
         <span
           title={truncate ? value : undefined}
           className="tabular-nums min-w-0 flex-1 truncate font-mono text-[12.5px] leading-[1.4] text-foreground"
@@ -54,7 +54,7 @@ export function MonospaceField({
             type="button"
             onClick={handleCopy}
             aria-label={copied ? "Copied" : label ? `Copy ${label}` : "Copy value"}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-foreground-tertiary transition-colors hover:bg-hover hover:text-foreground"
           >
             {copied ? (
               <Check

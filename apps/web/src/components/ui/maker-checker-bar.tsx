@@ -38,12 +38,12 @@ export function MakerCheckerBar({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 border-t border-border-accent bg-surface-2 px-4 py-3",
+        "flex flex-col gap-3 border-t border-border-accent bg-surface-2 px-5 py-3.5",
         className
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3 text-[12px]">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] leading-[1.4]">
           <StatusChip status={status} />
           <span className="inline-flex items-center gap-1.5 text-foreground-secondary">
             <ShieldCheck
@@ -53,7 +53,7 @@ export function MakerCheckerBar({
             />
             <span>
               Maker:{" "}
-              <strong className="font-medium text-foreground">
+              <strong className="font-semibold text-foreground">
                 {makerName ?? "Pending"}
               </strong>
             </span>
@@ -66,7 +66,7 @@ export function MakerCheckerBar({
             />
             <span>
               Checker:{" "}
-              <strong className="font-medium text-foreground">
+              <strong className="font-semibold text-foreground">
                 {checkerName ?? "Pending"}
               </strong>
             </span>
@@ -113,7 +113,7 @@ export function MakerCheckerBar({
       </div>
 
       {showDualControlNotice ? (
-        <p className="flex items-center gap-1.5 text-[12px] text-status-warning-text">
+        <p className="flex items-center gap-1.5 text-[12px] leading-[1.4] text-status-warning-text">
           <ShieldAlert className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           <span>Dual control requires a different approving officer.</span>
         </p>
