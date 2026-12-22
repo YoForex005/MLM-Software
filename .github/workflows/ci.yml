@@ -67,7 +67,7 @@ jobs:
 
   db-and-api-tests:
     name: Native PostgreSQL 16 Migrate, Seed, Ledger & API Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     env:

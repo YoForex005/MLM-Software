@@ -181,7 +181,7 @@ function SignUpForm() {
         <Input
           label="Sponsor User ID"
           name="sponsorCode"
-          placeholder="VNT100001 or MFX1001"
+          placeholder="VNT1000001 or MFX1001"
           value={sponsorCode}
           onChange={(e) => setSponsorCode(e.target.value.toUpperCase())}
           className="tabular-nums font-mono uppercase"
